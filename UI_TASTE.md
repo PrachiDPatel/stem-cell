@@ -12,6 +12,12 @@ In her words: *"It's not about breathing I want CARDS. color variation. Also les
 
 **Restrained color, never rainbow.** A small accent palette (3–5 accents per project), each accent assigned to a surface or function: one card periwinkle, one amber, one mauve. Accents signal meaning, never decoration. Categorical color must be stable and meaningful — color by month, not by row index; tint by distribution position, not by vibes.
 
+**Dark grounds amplify saturation.** On near-black backgrounds her iPhone's OLED renders hues far more saturated than the hex suggests — what reads as a muted tertiary in the picker reads as a *primary color* on the device (caught 2026-10-04: a dusty orange/violet/green/slate set on `#070b16` still read as "full of primary colors"). For dark surfaces, desaturate accents well past what looks right on desktop, favor dusty/antique tones (parchment, aged gold, sage, slate), and never trust a desktop screenshot — the phone is the saturation judge.
+
+**Scientific accuracy means real data, honestly labeled.** When she asks for accuracy, use actual catalog values (real positions, real names, real designations, real counts) — never decorative approximations. Where full accuracy is impossible on one screen (e.g., constellations from opposite sides of the sky), say so in-universe: an antique-atlas "plate" framing with per-figure true relative positions beats a fake all-sky map. She checks this stuff; approximations presented as real will be caught.
+
+**The observer's-log LARP.** When a design needs to explain its own organizing logic (why these things cluster, what the groupings mean), present it as an in-universe field log — the astronomer's notes, the curator's catalog. Playful, first-person-instrument, scientifically flavored. It carries rationale that would feel preachy as UI copy.
+
 **Less scrolling.** Density over length. Collapsible sections, minimized by default, beat long pages. If a page keeps growing, the answer is editing, not more page.
 
 **Sparse copy.** Few words on screen. Captions and keys are short. If a label needs a sentence to explain it, the label is wrong.
