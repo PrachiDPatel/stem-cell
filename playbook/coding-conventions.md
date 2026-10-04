@@ -1,0 +1,33 @@
+# Coding conventions
+
+How every Stem Cell build is written. Any model working this repo follows these.
+
+## Commits
+
+- Lowercase, comma-separated, descriptive (*"pattern card refinements, period sleep and tiredness"*).
+- Authored as Prachi Patel <238108085+PrachiDPatel@users.noreply.github.com>.
+- Never any Co-authored-by trailer, AI footer, or AI-looking message. No AI credit anywhere, ever.
+
+## Multi-agent builds
+
+- Git + git worktrees: one worktree per team/area so parallel agents don't step on each other's files. Merge through the coordinator/parent.
+- Keep fix rounds single-agent where files would collide; fan out review gates.
+
+## Test-data hygiene
+
+- E2E scripts that write to shared demo accounts MUST delete their rows afterward. Verify cleanliness via the API after every run — never assert it, check it.
+- Keep E2E suites inside the repo, never in a sibling directory, or fixes go uncommitted.
+
+## Seed data
+
+- Never invent an identifying detail (store numbers, addresses, phone/fax, IDs). Unverified fields stay empty until she confirms them.
+
+## Platform limits (Cloudflare Workers)
+
+- Edge WebCrypto rejects PBKDF2 above 100,000 iterations. Local `wrangler dev` does NOT enforce this — a too-high count passes every local test and fails silently on deploy. Keep PBKDF2 ≤100k for anything on Workers.
+
+## Deploy discipline
+
+- Preview deploys are routine once she approves the local preview. Production deploys, client sends, and GitHub pushes of client work need her explicit word.
+- One deploy per feedback round. Batch approved changes; keep everything local until she says go.
+- Her iPhone is the final visual judge. Never call a UI fix verified until she confirms it on her device.

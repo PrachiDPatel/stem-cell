@@ -11,6 +11,11 @@ Prachi's freelance website build system. AI generates static small-business site
 5. Read `plan/app-builder-plan.md` — the pipeline architecture.
 6. Open `preview/intake-form-04.html` — the approved intake form (v4).
 7. Read `case-study/` — a real build postmortem: what the pipeline got right and where it failed.
+8. Read `playbook/` — coding conventions, the design process, and the efficiency-leader role. These are load-bearing; follow them exactly.
+
+## How this repo stays current
+
+A scheduled Stem Cell agent runs regularly: it gathers new learnings from recent builds, runs the efficiency-leader pass (dedupe, compress, cut), and pushes only what earns its place. If nothing earns it, nothing ships. `CHANGELOG.md` is the scrapeable record of every update — newest first.
 
 ## Working rules
 
