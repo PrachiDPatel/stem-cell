@@ -41,3 +41,23 @@ When she needs to give direction across many elements, build an interactive form
 ## Information intake
 
 When she sends a lot at once, never prioritize the first or last items — no primacy/recency bias. Stock the whole thing first, then decide.
+
+## AI art generation (learned 2026-10-05, Heliotrope flower suite — ~60 wasted generations)
+
+**Text does not lock form.** Serial rounds that re-describe the subject in words compound drift — a bird of paradise became a crane, then a crown, across ten rounds. The fix: get ONE render approved by her eyes, lock those exact pixels, and make every variant a true edit of the locked file — never a regeneration. "Form locked" means her eyes approved it, not an agent's self-declared match.
+
+**Short briefs beat constraint-loaded ones.** The 53-flower exploration sprint (simple briefs, fresh generations) produced the best work of the night. Every round after added competing constraints and got worse. If a brief has twelve competing demands, the model satisfies none.
+
+**Negative prompting backfires.** "NOT black, NOT secondary" → the model rendered black. It anchors on the words, not the negation. State what you want, not what you don't.
+
+**Agents cannot verify art.** Workers reported "anatomy check passes" on a crown. Their self-checks are theater — the only real gate is her eyes, after every single generation. Never chain a new round on an unverified output; errors compound instead of correcting.
+
+**Her eye outranks reference accuracy.** The botanically-"correct" render looked nonsensical to her; the stylized one was beautiful. Literalism never beats her taste.
+
+**Variants are edits, not generations.** Color states, reframes, and format changes are procedural edits (tints, crops, keying) of the locked pixels — this is what makes seamless crossfade possible. Regenerating a "variant" re-rolls everything.
+
+**Transparency gate:** every asset composited on pure white AND pure black. Clean on both = works on any page color. No fringe, halo, noise, or box.
+
+**Commit art to git.** Suite files were overwritten repeatedly and never committed; only the surviving raw generations saved the work. Commit approved art the same day.
+
+**When the process spirals, void it.** After the 4th failed fix-round, stop patching and restart from the original brief — never polish a non-working process. Her checkpoint call ("everything since then has been in decline") recovered in one clean build what 60 patch generations couldn't.
