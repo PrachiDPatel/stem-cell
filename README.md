@@ -9,9 +9,12 @@ Prachi's freelance website build system. AI generates static small-business site
 3. Read `GOAL.md` — the plan and operating model.
 4. Read `intake/intake-form-schema.md` — the customer intake contract.
 5. Read `plan/app-builder-plan.md` — the pipeline architecture.
-6. Open `preview/intake-form-04.html` — the approved intake form (v4).
-7. Read `case-study/` — a real build postmortem: what the pipeline got right and where it failed.
-8. Read `playbook/` — coding conventions, the design process, and the efficiency-leader role. These are load-bearing; follow them exactly.
+6. Read `MOBILE_SITES.md` — the phone-first vocabulary for sites that live on phones.
+7. Open `preview/intake-form-04.html` — the approved intake form (v4).
+8. Read `case-study/` — a real build postmortem: what the pipeline got right and where it failed.
+9. Read `playbook/` — coding conventions, the design process, and the efficiency-leader role. These are load-bearing; follow them exactly.
+
+When she says "use stem cell", this means pull these repo files AND her saved memory/history together — files alone build something generic.
 
 ## How this repo stays current
 
@@ -28,3 +31,4 @@ A scheduled Stem Cell agent runs regularly: it gathers new learnings from recent
 ## What's not here
 
 Client builds live in their own repos. Her personal history, relationships, and everything outside of build taste live with her primary assistant — this repo carries the portable system, not the person.
+

@@ -74,3 +74,58 @@ Enforceable rules for the AI site generator. Precedence: **client intake constra
 41. When a fix isn't visible on the client's device, rebuild fresh — don't relitigate cache.
 42. Every change note and reply names the exact screen or section changed, and stays a compact done-list.
 43. Own misses in one line, no padding, then fix. No sycophancy: if a requested change will look bad, say so plainly with the reason.
+
+## 11. Phone-first sites (not apps)
+
+44. A phone-first site is never a fake native app: no full-width OS-mimicking tab
+    bars, no iOS-mimicking segmented controls, no default floating action buttons.
+    Exception (her 2026-10-04 override): a composed floating dock menu is allowed —
+    frosted-glass pill, text labels in the site serif, one quiet active indicator,
+    3–4 items max, safe-area padding. Generic icon-tab chrome stays banned.
+45. One column, one flow: a single editorial scroll with display-type section
+    openers (34–44px on phone). One task per viewport — the decision is visible
+    without scrolling; detail lives below or behind disclosure.
+46. Long lists are full-bleed rows with hairline dividers and full-width tap
+    targets — never uniform card stacks. Cards group unlike things; they are
+    composed, not stacked.
+47. Touch: 56px minimum primary targets, 19px base type, nothing meaningful
+    below 16px. Primary actions sit in thumb reach.
+48. One organizing metaphor per site drives STRUCTURE, not just decoration.
+    Generated/licensed art only for organic subjects (never hand-drawn SVG);
+    art appears as composed section openers, never repeated thumbnails.
+49. Full vocabulary: `MOBILE_SITES.md`.
+
+## 12. QA and delivery gates
+
+50. **Open local before push.** The client approves a staging preview before anything goes live. No exceptions.
+51. **One deploy per feedback round.** Batch all approved changes; keep everything local until approval.
+52. Run the QA checklist against intake `design_donts` and `colors_to_avoid` before every delivery — that check is what makes this a service, not a generator.
+53. Never ask the client for information already in the intake form or earlier in the thread.
+54. When a fix isn't visible on the client's device, rebuild fresh — don't relitigate cache.
+55. Every change note and reply names the exact screen or section changed, and stays a compact done-list.
+56. Own misses in one line, no padding, then fix. No sycophancy: if a requested change will look bad, say so plainly with the reason.
+57. Deliver previews to her as native openable HTML file attachments she can open on her phone — never embedded chat widgets, never remote download links the phone can't render. (A remote-storage upload served as application/octet-stream was unreadable on her iPhone; deploy to the canonical URL only after she approves the attachment.)
+58. **One canonical URL per site, forever.** Never mint a fresh URL to dodge a cache or a routing problem — deploys land on the same address, every file served `Cache-Control: no-store`, each deploy carrying a visible build stamp ("Build Oct 5, 7:40 AM ET") she can read herself.
+
+## 13. Ambient particle assets (petals, leaves, snow — her 2026-10-04 directive)
+
+59. Never hunt for "transparent animated GIFs" of falling things. The results are
+    SEO-spam PNG aggregators (static images mislabeled "gif", dubious provenance,
+    watermarks) or Giphy/Tenor stickers whose 1-bit GIF transparency gives crunchy
+    haloed edges on soft 3D shapes and whose licenses don't cover clean reuse.
+60. The working strategy: 2–4 genuinely-free transparent **PNG sprites** (single
+    petals/leaves, true alpha) driven by a lightweight CSS/JS particle engine
+    (fall + wind sway + tumble rotation, GPU transforms, ~14–18 instances,
+    staggered). Real 3D-looking particles, smooth motion, tiny payload, full
+    art-direction control (count, speed, size, palette tint via CSS filters) —
+    strictly better than any GIF.
+61. Until licensed sprites are sourced, CSS-drawn silhouettes are the fallback —
+    but draw ONE shape (petal teardrop via border-radius, gradient base→tip,
+    soft fold shadow) and scale instances down, never blurred blobs or glow washes.
+62. Petals/leaves must FALL with visible wind motion, never ambient drift; keep
+    them unmistakable at a glance (she judges on her phone, not in a screenshot).
+
+## 14. Product structure
+
+63. When a client wants both a practical and a playful view, build ONE page with a mode toggle over the same data — never two separate destinations. (Dad's Workbench v1: the split app/hologram sites were rejected as structurally wrong; the unified page with a WORKBENCH|HOLOGRAM toggle was the fix, 2026-10-05.)
+
