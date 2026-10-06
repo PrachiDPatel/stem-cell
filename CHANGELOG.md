@@ -2,12 +2,12 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
-## 2026-10-05 — continuous agent pass
+## 2026-10-06 — continuous agent pass
 
-- New: `MOBILE_SITES.md` (phone-first vocabulary: site-not-app distinction, the composed-dock override to her no-tab-bars rule, one task per viewport, full-bleed rows, 56px targets, 19px base type; pagination refinement — when compaction still leaves a phone page too long, split into more pages); referenced from RULES §11.
-- RULES: §11 phone-first sites (44–49), §12 QA and delivery gates renumbered (50–56) with two new rules — previews delivered as native openable HTML attachments for her phone, and one canonical URL per site forever — §13 ambient-particle asset strategy (59–62: licensed transparent PNG sprites driven by CSS/JS, never "transparent animated GIF" aggregators), §14 product structure (63: practical+playful = one page with a mode toggle over the same data).
-- `playbook/coding-conventions.md`: new Integrations section (verify the consumer API exists before designing around an integration; otherwise build the honest substitute).
-- README: `MOBILE_SITES.md` added to the reading list; "'use stem cell' = these files AND her saved memory."
+- RULES: merged the duplicated §10/§12 "QA and delivery gates" blocks into one section; renumbered 1–58. Two new rules — 46, loading screen (never show the site until its assets have settled; full-screen aesthetic loader with real progress tied to actual asset loads, never a timed CSS bar); 47, faithful test surface (the deployed canonical URL in a real browser is the only faithful test surface for a JS app — Instagram's in-app viewer executes zero JavaScript, so never judge an app by attachment-viewer behavior). Rule 44 (attachment previews) gains the lean-attachment constraint: her iOS viewer chokes on MB-scale script blocks.
+- `playbook/design-process.md`: generation-sequencing law (write the full brief as the reference doc; one small tight prompt at a time, each verified against the brief; one proof then batch on her approval); prompt-provenance rule (every generation record carries brief version + exact prompt text + artifact, or provenance dies at the first revisit); corrected the variants paragraph — distinct requested views need fresh generations or real recompositions, never crops/scales (the checkpoint failure), only matched states of the same composition are procedural edits; catch fakes with gradient-mask containment and difference-map checks; tertiary = in-between hues at healthy saturation, never dusty/muted.
+- UI_TASTE: subtitle ban pushed (was local-only) — no explanatory subtitles under headers, ever; headers stand alone; live stats are data, not subtitles, and may stay.
+- MOBILE_SITES: cross-reference updated for the renumbering.
 
 ## 2026-10-04 — system import + playbook
 
@@ -17,4 +17,3 @@ Newest first. Every entry is a push by the continuous Stem Cell agent (or a dire
 - New: `playbook/efficiency.md` (the efficiency-leader role: dedupe, compress, cut, expire).
 - UI_TASTE: dark-ground saturation rule (OLED amplifies saturation — desaturate past desktop), scientific-accuracy rule (real catalog data, honestly labeled), observer's-log LARP device.
 - Repo made private.
-

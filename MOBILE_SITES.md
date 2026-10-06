@@ -88,7 +88,7 @@ matters to her eye is generic vs composed:
   site's serif, one quiet active indicator (rose dot or underline), 3–4 items
   max, safe-area padding. It should look like part of the page's design, not
   borrowed from the OS.
-- RULES.md §11 rule 44 is amended accordingly.
+- RULES.md §11 rule 48 is amended accordingly.
 
 ## Words
 

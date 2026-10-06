@@ -48,13 +48,19 @@ When she sends a lot at once, never prioritize the first or last items — no pr
 
 **Short briefs beat constraint-loaded ones.** The 53-flower exploration sprint (simple briefs, fresh generations) produced the best work of the night. Every round after added competing constraints and got worse. If a brief has twelve competing demands, the model satisfies none.
 
+**One tight prompt at a time, verified against the brief.** Write the full brief as the reference doc first — it is not a prompt. Then execute as small sequential generations, one job per prompt, each checked against the brief before the next begins. Present one proof for her verdict, then batch on her approval — never everything at once. Kitchen-sink prompts (15+ constraints) get none of them right; small tight prompts get each job done. Her standing register: "one small tight generation prompt at a time, verified against the brief before presenting, one proof then batch on her approval."
+
 **Negative prompting backfires.** "NOT black, NOT secondary" → the model rendered black. It anchors on the words, not the negation. State what you want, not what you don't.
 
 **Agents cannot verify art.** Workers reported "anatomy check passes" on a crown. Their self-checks are theater — the only real gate is her eyes, after every single generation. Never chain a new round on an unverified output; errors compound instead of correcting.
 
-**Her eye outranks reference accuracy.** The botanically-"correct" render looked nonsensical to her; the stylized one was beautiful. Literalism never beats her taste.
+**Save the prompt with the artifact.** Every generation record carries the brief version, the exact prompt text, and the resulting artifact. Records that keep only the images lose provenance at the first revisit — the verbatim prompts become unrecoverable and the work can't be honestly reconstructed.
 
-**Variants are edits, not generations.** Color states, reframes, and format changes are procedural edits (tints, crops, keying) of the locked pixels — this is what makes seamless crossfade possible. Regenerating a "variant" re-rolls everything.
+**Her eye outranks reference accuracy.** The botanically-"correct" render looked nonsensical to her; the stylized one was beautiful. Literalism never beats her taste. ("I like accurate but too much accurate make bad art.")
+
+**Tertiary means in-between, not muted.** When she asks for tertiary hues, she means in-between hues (teal, amber, mauve, olive) at healthy saturation — never dusty, desaturated, grayed, or pastel-washed. Any note equating her tertiary taste with dusty/muted is superseded.
+
+**Distinct views are generations; matched states are edits.** When the brief asks for distinct views (icon, symbol, background), each needs a fresh generation or a real recomposition — never a crop, scale, or reframe of the locked render. (The failure: a checkpoint whose "symbol" was the icon scaled down and whose "background" was a reframe.) A legitimately distinct composition — e.g. a tiny flower in a glass vessel as the symbol — is the bar, not a derivative. Only matched states of the SAME composition are procedural edits (tints, keying). Catch fakes with gradient-mask containment and difference-map checks before presenting.
 
 **Transparency gate:** every asset composited on pure white AND pure black. Clean on both = works on any page color. No fringe, halo, noise, or box.
 

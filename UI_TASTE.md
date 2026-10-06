@@ -79,4 +79,4 @@ Plain, not punchy. Never sassy, never purple prose. Short captions, minimal keys
 
 ## Hate list (instant rejection)
 
-Rainbow palettes. Whitespace-only grouping. Cramped monotonous forms. Walls of words. Wrapping labels. Headers smaller than their subtext. Vanity metrics. Sassy marketing copy. Purple prose. AI credit anywhere. Uniform marching animations. Decoration over content. Being asked twice for the same thing.
+Rainbow palettes. Whitespace-only grouping. Cramped monotonous forms. Walls of words. Wrapping labels. Headers smaller than their subtext. Vanity metrics. Sassy marketing copy. Purple prose. AI credit anywhere. Uniform marching animations. Decoration over content. Being asked twice for the same thing. Explanatory subtitles under headers — hand-holding explainer copy ("The journey so far…", "Pick a Pokémon. Put in the hours…"). Headers stand alone; if the UI needs a paragraph to explain itself, the UI is wrong. Live stats ("8 of 17 charted") are data, not subtitles, and may stay.
