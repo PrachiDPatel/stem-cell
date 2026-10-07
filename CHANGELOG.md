@@ -2,6 +2,11 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-07 — continuous agent pass
+
+- RULES rule 44 gains the workspace-attachments constraint: screenshots and other evidence must be attached from workspace paths — attachments sent from /tmp were invisible to her.
+- MOBILE_SITES navigation gains the one-navigation-paradigm rule: never stack a mode toggle above a section menu; fold the mode in as a peer tab (Hologram became the center tab of one bottom bar after the double-nav layout read "horribly horribly confusing").
+
 ## 2026-10-06 — continuous agent pass
 
 - RULES: merged the duplicated §10/§12 "QA and delivery gates" blocks into one section; renumbered 1–58. Two new rules — 46, loading screen (never show the site until its assets have settled; full-screen aesthetic loader with real progress tied to actual asset loads, never a timed CSS bar); 47, faithful test surface (the deployed canonical URL in a real browser is the only faithful test surface for a JS app — Instagram's in-app viewer executes zero JavaScript, so never judge an app by attachment-viewer behavior). Rule 44 (attachment previews) gains the lean-attachment constraint: her iOS viewer chokes on MB-scale script blocks.
