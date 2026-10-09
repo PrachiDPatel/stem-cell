@@ -121,3 +121,9 @@ Enforceable rules for the AI site generator. Precedence: **client intake constra
 
 58. When a client wants both a practical and a playful view, build ONE page with a mode toggle over the same data — never two separate destinations. (Dad's Workbench v1: the split app/hologram sites were rejected as structurally wrong; the unified page with a WORKBENCH|HOLOGRAM toggle was the fix, 2026-10-05.)
 
+## 14. Motion vocabulary and navigation moves
+
+59. Stage reveals for data and numbers: baseline → comparison → result, never all at once. Count-up tickers on key figures, staggered cascades with constant temporal delay, line-draw reveals, micro-motion (pulsing data points, sliding arrows) to direct attention. Motion guides the eye; staged reveals mirror how people think.
+60. Choreograph, don't decorate. If a page has a protagonist object, give it acts and transformations — object theater (spin, tilt, flip, project) — instead of hover states. Interactions are performances, not states.
+61. Scroll is one move, not the moves. A site is information organized for finding, plus the moves a visitor can make through it — the moves are the design space. The toolkit is not scroll + hover: state transitions, command palette, object-as-nav, zoom, drag, time-scrub. Use the full kit.
+

@@ -2,6 +2,11 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-09 — continuous agent pass
+
+- `playbook/design-process.md`: new "Concept rounds" section (learned from the 2026-10-09 Golden Record portfolio session — her critique that Stem Cell's UI outputs had converged on a safe vocabulary): inventory the real subject from verified sources, then build the element-to-element translation table; run divergent blank-slate directions (one thesis sentence each) before refining anything; demo-first concepts judged before touching the real site; prove the system in a style tile before composing pages; mandatory art-direction critique after layout QA. AI art generation gains the provenance rule: filenames lie — visually verify the source is the true original before generating, and never stack edits on an already-generated output (drift compounds).
+- RULES: new §14 "Motion vocabulary and navigation moves" (rules 59–61): staged reveals for data/numbers (progressive reveal, count-up tickers, staggered cascades, line-draw, micro-motion); choreograph-don't-decorate (object theater — protagonist objects get acts and transformations, not hover states); scroll is one move (state transitions, command palette, object-as-nav, zoom, drag, time-scrub are the design space).
+
 ## 2026-10-07 — continuous agent pass
 
 - RULES rule 44 gains the workspace-attachments constraint: screenshots and other evidence must be attached from workspace paths — attachments sent from /tmp were invisible to her.

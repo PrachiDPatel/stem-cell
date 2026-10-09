@@ -34,6 +34,16 @@ At site scale: sweat padding, buttons, subtitles, row density, empty states. Val
 
 A theme brief applied across N surfaces produces N surfaces that look the same. Brief one distinct visual idea per surface, never one theme for all surfaces. Invention does not propagate through delegation layers — precise, specific direction does.
 
+## Concept rounds (learned 2026-10-09, Golden Record portfolio session)
+
+When the brief hands you a concept — not a layout tweak:
+
+1. **Inventory the real subject, then build the translation table.** If the concept leans on something real (a metaphor, science, history), inventory it first from verified sources, never from memory — she checks claims with receipts. Then translate: each real element becomes a site element with the *same role*, plus one playful twist. The table is the creative work; nothing decorative that doesn't map.
+2. **Divergent directions, not iterated single concepts.** Run blank-slate rounds of structurally different directions before refining anything. Each direction carries ONE thesis sentence — if it needs a paragraph, the concept is weak. A boring basis is voided, never polished: the retry rule's 30% clause means structural rebirth, not refinement.
+3. **Demo-first.** Concept demos are disposable single files built to be judged, not shipped — before anything touches the real site. Preview/prod discipline applies to concepts too.
+4. **Prove the system before the pages.** One style tile: palette, type scale, ornament vocabulary, motion. She approves the system; only then do pages get composed.
+5. **Mandatory art-direction critique.** After layout QA and before she sees anything, critique it like an art director: type scale, rhythm, tension, surprise, craft. Screenshots check layout bugs; they never judge typography. Name specifics (centering, row rhythm, palette range, copy subject) — never defend.
+
 ## Gathering her art direction
 
 When she needs to give direction across many elements, build an interactive form: one card per element + global sections (material, color, typography, motion, glows, page composition). EVERY option carries a live example visual. Include guided choices + a free-text vision field per element, a "start from the reference language" prefill, and a compile-to-markdown button she pastes back.
@@ -67,3 +77,5 @@ When she sends a lot at once, never prioritize the first or last items — no pr
 **Commit art to git.** Suite files were overwritten repeatedly and never committed; only the surviving raw generations saved the work. Commit approved art the same day.
 
 **When the process spirals, void it.** After the 4th failed fix-round, stop patching and restart from the original brief — never polish a non-working process. Her checkpoint call ("everything since then has been in decline") recovered in one clean build what 60 patch generations couldn't.
+
+**Filenames lie about provenance.** A `*-clear.webp` may itself be an edited derivative — caught 2026-10-09, when the supposed clear sources had been re-tinted by an earlier commit and only git history revealed it. Before any new generation round, visually verify the source is the true original, then generate fresh from it. Never stack another edit on an already-generated output — drift compounds.
