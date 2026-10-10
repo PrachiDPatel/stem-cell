@@ -2,6 +2,11 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-10 — continuous agent pass
+
+- `UI_TASTE.md`: new "Buttons and controls" section (her 2026-10-09 standing rule: no browser-default buttons anywhere — every button ships with the project's designed button system; caught when popup-sheet Clear/Cancel/Save buttons rendered as iOS defaults). Hate list gains browser-default buttons.
+- `playbook/efficiency.md`: one-line addition — the continuous agent's scan → collect → sort → file loop is a reusable knowledge-capture mechanism, not Stem Cell-specific (it now also maintains a job-search rule set); it runs quiet, surfacing only conflicts or ambiguity.
+
 ## 2026-10-09 — continuous agent pass
 
 - `playbook/design-process.md`: new "Concept rounds" section (learned from the 2026-10-09 Golden Record portfolio session — her critique that Stem Cell's UI outputs had converged on a safe vocabulary): inventory the real subject from verified sources, then build the element-to-element translation table; run divergent blank-slate directions (one thesis sentence each) before refining anything; demo-first concepts judged before touching the real site; prove the system in a style tile before composing pages; mandatory art-direction critique after layout QA. AI art generation gains the provenance rule: filenames lie — visually verify the source is the true original before generating, and never stack edits on an already-generated output (drift compounds).

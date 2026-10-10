@@ -18,3 +18,5 @@ Client code and client sites. Credentials, tokens, private keys. Personal inform
 ## The continuous agent runs this pass
 
 The scheduled Stem Cell agent gathers candidate learnings, runs this efficiency pass, and only then pushes. If nothing earns its place, it pushes nothing and says so.
+
+**The maintenance loop generalizes.** The agent's scan → collect → sort → file loop is a reusable knowledge-capture mechanism, not Stem Cell-specific — it now also maintains a job-search rule set. Whatever it maintains, it runs quiet: files silently, surfaces only conflicts or ambiguity.

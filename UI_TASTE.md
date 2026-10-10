@@ -38,6 +38,12 @@ In her words: *"It's not about breathing I want CARDS. color variation. Also les
 
 **Small samples stay honest.** Averages carry their sample size ("1 night" / "6 nights") so a thin group can't masquerade as a finding.
 
+## Buttons and controls
+
+**No default buttons, ever.** Every button ships with designed styles — padding, radius, weight, color. A browser-default `<button>` rendering anywhere is an instant reject, not a placeholder. (Caught 2026-10-09: popup-sheet Clear/Cancel/Save buttons had no styles and rendered as iOS defaults.)
+
+**One button system per project.** Primary = the project's signature action treatment; secondary = bordered quiet. New sheets and flows reuse the system classes — never a third button look for one screen.
+
 ## Motion and delight
 
 This is where she lights up. *"I loveeeee clever graphical tricks — colors, shapes, animations."*
@@ -79,4 +85,4 @@ Plain, not punchy. Never sassy, never purple prose. Short captions, minimal keys
 
 ## Hate list (instant rejection)
 
-Rainbow palettes. Whitespace-only grouping. Cramped monotonous forms. Walls of words. Wrapping labels. Headers smaller than their subtext. Vanity metrics. Sassy marketing copy. Purple prose. AI credit anywhere. Uniform marching animations. Decoration over content. Being asked twice for the same thing. Explanatory subtitles under headers — hand-holding explainer copy ("The journey so far…", "Pick a Pokémon. Put in the hours…"). Headers stand alone; if the UI needs a paragraph to explain itself, the UI is wrong. Live stats ("8 of 17 charted") are data, not subtitles, and may stay.
+Rainbow palettes. Whitespace-only grouping. Cramped monotonous forms. Walls of words. Wrapping labels. Headers smaller than their subtext. Vanity metrics. Sassy marketing copy. Purple prose. AI credit anywhere. Uniform marching animations. Decoration over content. Being asked twice for the same thing. Browser-default buttons. Explanatory subtitles under headers — hand-holding explainer copy ("The journey so far…", "Pick a Pokémon. Put in the hours…"). Headers stand alone; if the UI needs a paragraph to explain itself, the UI is wrong. Live stats ("8 of 17 charted") are data, not subtitles, and may stay.
