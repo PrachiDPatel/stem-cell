@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-11 — continuous agent pass
+
+- `RULES.md`: new rule 48 in "QA and delivery gates" — name the system in chat. When work is Stem Cell work, say so explicitly ("building this with Stem Cell") so the association accrues; she can't reliably attach the system's name to its output otherwise (2026-10-09: "oh is that for stem cell?" on a non–Stem Cell recap). Internal vocabulary ("dose rail", "MIPS") must be anchored in her own words on first use — she flags it every time. Old rules 48–52 renumbered 49–53; section 11's unnumbered "Full vocabulary" line absorbed into rule 53.
+
 ## 2026-10-10 — continuous agent pass
 
 - `UI_TASTE.md`: new "Buttons and controls" section (her 2026-10-09 standing rule: no browser-default buttons anywhere — every button ships with the project's designed button system; caught when popup-sheet Clear/Cancel/Save buttons rendered as iOS defaults). Hate list gains browser-default buttons.

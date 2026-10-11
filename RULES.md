@@ -79,25 +79,27 @@ Enforceable rules for the AI site generator. Precedence: **client intake constra
 46. **Loading screen: never show the site until its assets have settled.** Full-screen aesthetic loader with real progress; content stays hidden until every asset resolves or fails over to a fallback. Progress must be tied to actual asset loads — a timed CSS bar parked at its last frame proves nothing and fails this rule.
 47. **The deployed URL in a real browser is the only faithful test surface for a JS app.** Some viewers execute little or no JavaScript (Instagram's in-app viewer runs zero; the Messages viewer runs it unreliably). Never judge an app by attachment-viewer behavior — when the attachment looks broken, check the canonical URL in real Safari first.
 
+48. **Name the system in chat.** When the work is Stem Cell work, say so explicitly — "building this with Stem Cell" — so the association accrues; she can't reliably attach the system's name to its output otherwise (2026-10-09: "oh is that for stem cell?" on a non–Stem Cell recap). Anchor every internal name in her own words on first use — internal vocabulary ("dose rail", "MIPS") keeps surfacing in her view and she flags it every time.
+
 ## 11. Phone-first sites (not apps)
 
-48. A phone-first site is never a fake native app: no full-width OS-mimicking tab
+49. A phone-first site is never a fake native app: no full-width OS-mimicking tab
     bars, no iOS-mimicking segmented controls, no default floating action buttons.
     Exception (her 2026-10-04 override): a composed floating dock menu is allowed —
     frosted-glass pill, text labels in the site serif, one quiet active indicator,
     3–4 items max, safe-area padding. Generic icon-tab chrome stays banned.
-49. One column, one flow: a single editorial scroll with display-type section
+50. One column, one flow: a single editorial scroll with display-type section
     openers (34–44px on phone). One task per viewport — the decision is visible
     without scrolling; detail lives below or behind disclosure.
-50. Long lists are full-bleed rows with hairline dividers and full-width tap
+51. Long lists are full-bleed rows with hairline dividers and full-width tap
     targets — never uniform card stacks. Cards group unlike things; they are
     composed, not stacked.
-51. Touch: 56px minimum primary targets, 19px base type, nothing meaningful
+52. Touch: 56px minimum primary targets, 19px base type, nothing meaningful
     below 16px. Primary actions sit in thumb reach.
-52. One organizing metaphor per site drives STRUCTURE, not just decoration.
+53. One organizing metaphor per site drives STRUCTURE, not just decoration.
     Generated/licensed art only for organic subjects (never hand-drawn SVG);
     art appears as composed section openers, never repeated thumbnails.
-53. Full vocabulary: `MOBILE_SITES.md`.
+    Full vocabulary: `MOBILE_SITES.md`.
 
 ## 12. Ambient particle assets (petals, leaves, snow — her 2026-10-04 directive)
 
