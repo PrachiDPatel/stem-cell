@@ -75,57 +75,61 @@ Enforceable rules for the AI site generator. Precedence: **client intake constra
 42. Every change note and reply names the exact screen or section changed, and stays a compact done-list.
 43. Own misses in one line, no padding, then fix. No sycophancy: if a requested change will look bad, say so plainly with the reason.
 44. Deliver previews to her as native openable HTML file attachments she can open on her phone — never embedded chat widgets, never remote download links the phone can't render. Keep attachments lean: her iOS viewer chokes on MB-scale script blocks. (A remote-storage upload served as application/octet-stream was unreadable on her iPhone; deploy to the canonical URL only after she approves the attachment.) Attach evidence the same way: screenshots and proofs must come from workspace paths — attachments sent from /tmp were invisible to her.
-45. **One canonical URL per site, forever.** Never mint a fresh URL to dodge a cache or a routing problem — deploys land on the same address, every file served `Cache-Control: no-store`, each deploy carrying a visible build stamp ("Build Oct 5, 7:40 AM ET") she can read herself.
+45. **One canonical URL per site, forever.** Never mint a fresh URL to dodge a cache or a routing problem — deploys land on the same address, every file served `Cache-Control: no-store`, each deploy carrying a visible build stamp ("Build Oct 5, 7:40 AM ET") she can read herself. A rebrand changes the display name everywhere she sees it (page title, lock screen, notifications, icons, manifest name) but never the worker name or URL — the URL is her bookmark. (2026-10-12: the sleep tracker became Nightshade everywhere user-facing; the worker name and URL stayed put so her bookmark keeps working.)
 46. **Loading screen: never show the site until its assets have settled.** Full-screen aesthetic loader with real progress; content stays hidden until every asset resolves or fails over to a fallback. Progress must be tied to actual asset loads — a timed CSS bar parked at its last frame proves nothing and fails this rule.
 47. **The deployed URL in a real browser is the only faithful test surface for a JS app.** Some viewers execute little or no JavaScript (Instagram's in-app viewer runs zero; the Messages viewer runs it unreliably). Never judge an app by attachment-viewer behavior — when the attachment looks broken, check the canonical URL in real Safari first.
 
 48. **Name the system in chat.** When the work is Stem Cell work, say so explicitly — "building this with Stem Cell" — so the association accrues; she can't reliably attach the system's name to its output otherwise (2026-10-09: "oh is that for stem cell?" on a non–Stem Cell recap). Anchor every internal name in her own words on first use — internal vocabulary ("dose rail", "MIPS") keeps surfacing in her view and she flags it every time.
 
+49. **Font licensing is a delivery gate.** Free display fonts (Fontspace, the awwwards free-font lists) are almost always personal-use demos — buy the designer's commercial license before any client or public work ships set in them. (2026-10-12: all five Fontspace swash picks — the selected Bigskate included — were personal-use only; its commercial license is still owed.)
+
+50. **Verify every referenced asset resolves before deploy.** Manifest icons, apple-touch-icon, favicons, OG images — if the markup references it, the file must exist. A referenced-but-missing icon ships as no icon at all. (Caught 2026-10-12: the manifest named three icon files and the page a fourth, and none of them existed — the live site had no icon until the fix redeploy.)
+
 ## 11. Phone-first sites (not apps)
 
-49. A phone-first site is never a fake native app: no full-width OS-mimicking tab
+51. A phone-first site is never a fake native app: no full-width OS-mimicking tab
     bars, no iOS-mimicking segmented controls, no default floating action buttons.
     Exception (her 2026-10-04 override): a composed floating dock menu is allowed —
     frosted-glass pill, text labels in the site serif, one quiet active indicator,
     3–4 items max, safe-area padding. Generic icon-tab chrome stays banned.
-50. One column, one flow: a single editorial scroll with display-type section
+52. One column, one flow: a single editorial scroll with display-type section
     openers (34–44px on phone). One task per viewport — the decision is visible
     without scrolling; detail lives below or behind disclosure.
-51. Long lists are full-bleed rows with hairline dividers and full-width tap
+53. Long lists are full-bleed rows with hairline dividers and full-width tap
     targets — never uniform card stacks. Cards group unlike things; they are
     composed, not stacked.
-52. Touch: 56px minimum primary targets, 19px base type, nothing meaningful
+54. Touch: 56px minimum primary targets, 19px base type, nothing meaningful
     below 16px. Primary actions sit in thumb reach.
-53. One organizing metaphor per site drives STRUCTURE, not just decoration.
+55. One organizing metaphor per site drives STRUCTURE, not just decoration.
     Generated/licensed art only for organic subjects (never hand-drawn SVG);
     art appears as composed section openers, never repeated thumbnails.
     Full vocabulary: `MOBILE_SITES.md`.
 
 ## 12. Ambient particle assets (petals, leaves, snow — her 2026-10-04 directive)
 
-54. Never hunt for "transparent animated GIFs" of falling things. The results are
+56. Never hunt for "transparent animated GIFs" of falling things. The results are
     SEO-spam PNG aggregators (static images mislabeled "gif", dubious provenance,
     watermarks) or Giphy/Tenor stickers whose 1-bit GIF transparency gives crunchy
     haloed edges on soft 3D shapes and whose licenses don't cover clean reuse.
-55. The working strategy: 2–4 genuinely-free transparent **PNG sprites** (single
+57. The working strategy: 2–4 genuinely-free transparent **PNG sprites** (single
     petals/leaves, true alpha) driven by a lightweight CSS/JS particle engine
     (fall + wind sway + tumble rotation, GPU transforms, ~14–18 instances,
     staggered). Real 3D-looking particles, smooth motion, tiny payload, full
     art-direction control (count, speed, size, palette tint via CSS filters) —
     strictly better than any GIF.
-56. Until licensed sprites are sourced, CSS-drawn silhouettes are the fallback —
+58. Until licensed sprites are sourced, CSS-drawn silhouettes are the fallback —
     but draw ONE shape (petal teardrop via border-radius, gradient base→tip,
     soft fold shadow) and scale instances down, never blurred blobs or glow washes.
-57. Petals/leaves must FALL with visible wind motion, never ambient drift; keep
+59. Petals/leaves must FALL with visible wind motion, never ambient drift; keep
     them unmistakable at a glance (she judges on her phone, not in a screenshot).
 
 ## 13. Product structure
 
-58. When a client wants both a practical and a playful view, build ONE page with a mode toggle over the same data — never two separate destinations. (Dad's Workbench v1: the split app/hologram sites were rejected as structurally wrong; the unified page with a WORKBENCH|HOLOGRAM toggle was the fix, 2026-10-05.)
+60. When a client wants both a practical and a playful view, build ONE page with a mode toggle over the same data — never two separate destinations. (Dad's Workbench v1: the split app/hologram sites were rejected as structurally wrong; the unified page with a WORKBENCH|HOLOGRAM toggle was the fix, 2026-10-05.)
 
 ## 14. Motion vocabulary and navigation moves
 
-59. Stage reveals for data and numbers: baseline → comparison → result, never all at once. Count-up tickers on key figures, staggered cascades with constant temporal delay, line-draw reveals, micro-motion (pulsing data points, sliding arrows) to direct attention. Motion guides the eye; staged reveals mirror how people think.
-60. Choreograph, don't decorate. If a page has a protagonist object, give it acts and transformations — object theater (spin, tilt, flip, project) — instead of hover states. Interactions are performances, not states.
-61. Scroll is one move, not the moves. A site is information organized for finding, plus the moves a visitor can make through it — the moves are the design space. The toolkit is not scroll + hover: state transitions, command palette, object-as-nav, zoom, drag, time-scrub. Use the full kit.
+61. Stage reveals for data and numbers: baseline → comparison → result, never all at once. Count-up tickers on key figures, staggered cascades with constant temporal delay, line-draw reveals, micro-motion (pulsing data points, sliding arrows) to direct attention. Motion guides the eye; staged reveals mirror how people think.
+62. Choreograph, don't decorate. If a page has a protagonist object, give it acts and transformations — object theater (spin, tilt, flip, project) — instead of hover states. Interactions are performances, not states.
+63. Scroll is one move, not the moves. A site is information organized for finding, plus the moves a visitor can make through it — the moves are the design space. The toolkit is not scroll + hover: state transitions, command palette, object-as-nav, zoom, drag, time-scrub. Use the full kit.
 

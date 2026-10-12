@@ -88,7 +88,7 @@ matters to her eye is generic vs composed:
   site's serif, one quiet active indicator (rose dot or underline), 3–4 items
   max, safe-area padding. It should look like part of the page's design, not
   borrowed from the OS.
-- RULES.md §11 rule 48 is amended accordingly.
+- RULES.md §11 rule 51 is amended accordingly.
 - One navigation paradigm per site: never stack a mode toggle above a section menu — the WORKBENCH|HOLOGRAM top toggle plus a second section menu read "horribly horribly confusing." Fold the mode in as a peer tab (Hologram became the center tab of one bottom bar: Projects | Parts | Hologram | Receipts | Returns; the redundant dashboard and section-card hub were deleted).
 
 ## Words

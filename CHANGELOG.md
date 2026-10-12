@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-12 — continuous agent pass
+
+- `RULES.md`: rule 45 (one canonical URL) gains the rebrand clause — a rebrand changes the display name everywhere she sees it (page title, lock screen, notifications, icons, manifest name) but never the worker name or URL. Two new delivery-gate rules at the end of §10: 49, font licensing (free display fonts are almost always personal-use demos — buy the commercial license before client or public work ships); 50, verify every referenced asset resolves before deploy (manifest icons, apple-touch-icon, favicons, OG images). Old rules 49–61 renumbered 51–63; `MOBILE_SITES.md` §11 cross-reference corrected to rule 51 (it had gone stale at the 10-11 renumber).
+
 ## 2026-10-11 — continuous agent pass
 
 - `RULES.md`: new rule 48 in "QA and delivery gates" — name the system in chat. When work is Stem Cell work, say so explicitly ("building this with Stem Cell") so the association accrues; she can't reliably attach the system's name to its output otherwise (2026-10-09: "oh is that for stem cell?" on a non–Stem Cell recap). Internal vocabulary ("dose rail", "MIPS") must be anchored in her own words on first use — she flags it every time. Old rules 48–52 renumbered 49–53; section 11's unnumbered "Full vocabulary" line absorbed into rule 53.
