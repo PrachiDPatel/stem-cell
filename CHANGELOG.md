@@ -2,6 +2,11 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-13 — continuous agent pass
+
+- `playbook/coding-conventions.md`: Integrations gains the sandbox-delivery rule — check a provider's test mode before building on it and prove delivery to a non-owner address; a test sender that only delivers to the account owner passes every internal check and fails the first real user (2026-10-08: Resend's test sender rejected every other recipient, so HOBBYDEX verification mail never reached real registrants).
+- `playbook/design-process.md`: new "Font files, not font previews" section — inspect the actual font file's GSUB features and PUA glyphs before claiming a font has or lacks swashes/alternates or promising a swash treatment; storefront previews and promo images are not evidence (2026-10-12 swash hunt: two promo-flourished fonts had zero alternates in-file).
+
 ## 2026-10-12 — continuous agent pass
 
 - `RULES.md`: rule 45 (one canonical URL) gains the rebrand clause — a rebrand changes the display name everywhere she sees it (page title, lock screen, notifications, icons, manifest name) but never the worker name or URL. Two new delivery-gate rules at the end of §10: 49, font licensing (free display fonts are almost always personal-use demos — buy the commercial license before client or public work ships); 50, verify every referenced asset resolves before deploy (manifest icons, apple-touch-icon, favicons, OG images). Old rules 49–61 renumbered 51–63; `MOBILE_SITES.md` §11 cross-reference corrected to rule 51 (it had gone stale at the 10-11 renumber).

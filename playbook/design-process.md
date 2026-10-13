@@ -48,6 +48,10 @@ When the brief hands you a concept — not a layout tweak:
 
 When she needs to give direction across many elements, build an interactive form: one card per element + global sections (material, color, typography, motion, glows, page composition). EVERY option carries a live example visual. Include guided choices + a free-text vision field per element, a "start from the reference language" prefill, and a compile-to-markdown button she pastes back.
 
+## Font files, not font previews
+
+**Inspect the file before claiming what a font can do.** Storefront previews and promo images are not evidence of swashes or alternates — some demo files contain no GSUB alternates and no PUA glyphs at all, so no feature toggle (`swsh`, `salt`, `dlig`, `ss01`…) can produce swashes from them; others carry dozens. Check the actual file's GSUB features and PUA glyphs before saying a font has or lacks alternates, and before promising a swash treatment. (Learned 2026-10-12, portfolio swash hunt: two promo-flourished fonts had zero alternates in-file, and the overbroad claim that no free fonts carry real swashes was also wrong.)
+
 ## Information intake
 
 When she sends a lot at once, never prioritize the first or last items — no primacy/recency bias. Stock the whole thing first, then decide.

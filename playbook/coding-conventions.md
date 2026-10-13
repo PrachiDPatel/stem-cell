@@ -25,6 +25,7 @@ How every Stem Cell build is written. Any model working this repo follows these.
 ## Integrations
 
 - Verify a consumer-facing API actually exists before designing around an integration request. If it doesn't, build the honest substitute (retailer search links, manual logging, receipt/photo capture) and say so plainly — never ship UI that pretends a real integration exists. (Learned 2026-10-05: Amazon/Home Depot/Lowe's expose no consumer order-history API.)
+- Check a provider's sandbox/test mode before building on it, and prove delivery to a non-owner address. A test sender may deliver only to the account owner — it passes every internal check and fails the first real user. (Learned 2026-10-08: Resend's `onboarding@resend.dev` rejected every recipient except the account owner, so HOBBYDEX verification mail never reached real registrants.)
 
 ## Platform limits (Cloudflare Workers)
 
