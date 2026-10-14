@@ -2,6 +2,11 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-14 — continuous agent pass
+
+- `playbook/design-process.md`: AI art generation gains the color-state law the finalized flower suites proved (2026-10-09, flushed to the record 2026-10-13 as an owed correction) — color states are model-generated in a two-phase, clear-first workflow (each color generated from its own clear file, never from a prior color version, never by procedural tinting; color at petal tips/edges; foliage protected explicitly in the prompt; fresh-start wording breaks chaining). "From scratch" is now defined: Phase 1 generates entirely new structures — a fresh color pass over existing clears is not from scratch. The stale "matched states are procedural edits (tints, keying)" line is corrected, and pale-glass transparency extraction is specified: darkness-derived alpha with RGB preserved (unmultiply over-saturates, flood-fill breaks).
+- `playbook/coding-conventions.md`: new "Form integrity" section — trace every rendered form field to the code that reads it on save and test the round trip; a field the save path never reads silently discards user input (2026-10-14, Nightshade: a bedtime form field vanished on save).
+
 ## 2026-10-13 — continuous agent pass
 
 - `playbook/coding-conventions.md`: Integrations gains the sandbox-delivery rule — check a provider's test mode before building on it and prove delivery to a non-owner address; a test sender that only delivers to the account owner passes every internal check and fails the first real user (2026-10-08: Resend's test sender rejected every other recipient, so HOBBYDEX verification mail never reached real registrants).

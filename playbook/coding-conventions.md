@@ -22,6 +22,10 @@ How every Stem Cell build is written. Any model working this repo follows these.
 
 - Never invent an identifying detail (store numbers, addresses, phone/fax, IDs). Unverified fields stay empty until she confirms them.
 
+## Form integrity
+
+- Trace every rendered form field to the code that reads it on save, and test the round trip. A field the save path never reads accepts input and silently discards it — no error anywhere, just lost user data. (Learned 2026-10-14, Nightshade: the bedtime form rendered an APAP field its save path never read, so values entered at bedtime vanished.)
+
 ## Integrations
 
 - Verify a consumer-facing API actually exists before designing around an integration request. If it doesn't, build the honest substitute (retailer search links, manual logging, receipt/photo capture) and say so plainly — never ship UI that pretends a real integration exists. (Learned 2026-10-05: Amazon/Home Depot/Lowe's expose no consumer order-history API.)
