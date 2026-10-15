@@ -25,6 +25,7 @@ How every Stem Cell build is written. Any model working this repo follows these.
 ## Form integrity
 
 - Trace every rendered form field to the code that reads it on save, and test the round trip. A field the save path never reads accepts input and silently discards it — no error anywhere, just lost user data. (Learned 2026-10-14, Nightshade: the bedtime form rendered an APAP field its save path never read, so values entered at bedtime vanished.)
+- Explicit none is data. Where "none / took nothing / did nothing" is a real answer, 0 must validate and store end to end — form, worker/API, labels, charts, reports — and render as a recorded value, distinct from blank/unlogged. A `> 0` validation silently converts a real answer into missing data, and consumers must survive an all-zero series (no divide-by-zero). (Learned 2026-10-14, Nightshade: recording modafinil 0 mg took fixes in five places; any one left at `> 0` would have dropped or misrendered it.)
 
 ## Integrations
 

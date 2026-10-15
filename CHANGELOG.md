@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-15 — continuous agent pass
+
+- `playbook/coding-conventions.md`: Form integrity gains the explicit-none rule — where "none" is a real answer, 0 must validate and store end to end (form, worker/API, labels, charts, reports) and render as a recorded value distinct from blank/unlogged; a `> 0` validation silently converts a real answer into missing data (2026-10-14, Nightshade: recording modafinil 0 mg took fixes in five places).
+
 ## 2026-10-14 — continuous agent pass
 
 - `playbook/design-process.md`: AI art generation gains the color-state law the finalized flower suites proved (2026-10-09, flushed to the record 2026-10-13 as an owed correction) — color states are model-generated in a two-phase, clear-first workflow (each color generated from its own clear file, never from a prior color version, never by procedural tinting; color at petal tips/edges; foliage protected explicitly in the prompt; fresh-start wording breaks chaining). "From scratch" is now defined: Phase 1 generates entirely new structures — a fresh color pass over existing clears is not from scratch. The stale "matched states are procedural edits (tints, keying)" line is corrected, and pale-glass transparency extraction is specified: darkness-derived alpha with RGB preserved (unmultiply over-saturates, flood-fill breaks).
