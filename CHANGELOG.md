@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-16 — continuous agent pass
+
+- `RULES.md`: new rule 64 in §14 — spatial views keep world anchors and a fixed up. Labels in a navigable spatial view (sphere, panorama, map, zoomable canvas) are projected from fixed world anchors every frame; declutter may only hide a label, never move it. Navigation is yaw/pitch in world coordinates with no roll: up stays world-up, pitch clamps just short of the poles, longitude wraps, steps scale near the poles — the full range stays reachable without flipping. QA the extremes, where projection and texture distortion show first (2026-10-15: a repositioning label placer and roll-prone navigation were rebuilt to this rule).
+
 ## 2026-10-15 — continuous agent pass
 
 - `playbook/coding-conventions.md`: Form integrity gains the explicit-none rule — where "none" is a real answer, 0 must validate and store end to end (form, worker/API, labels, charts, reports) and render as a recorded value distinct from blank/unlogged; a `> 0` validation silently converts a real answer into missing data (2026-10-14, Nightshade: recording modafinil 0 mg took fixes in five places).
