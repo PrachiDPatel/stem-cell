@@ -2,6 +2,11 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-17 — continuous agent pass
+
+- `RULES.md`: new §15 rule 65 — phone tools drill in. A phone tool organized around records (tracker, ledger, workbench) navigates by drill-in screens with a back row: one thing per screen, each entity its own page, cross-entity views grouped by entity with an Unfiled bucket. No single long scroll, no accordions/dropdowns (her rejection, 2026-10-16, Dad's Workbench v3). Supersedes rule 4's collapsible default and §11's behind-disclosure detail for tools; rule 4 gains the cross-reference and `MOBILE_SITES.md`'s disclosure paragraph gains the same scope note.
+- `RULES.md`: rule 44 gains the can't-render exception — a multi-file/iframe build won't run as one attached file, and a build hiding surfaces behind JS view-switching shows only its first surface in her viewer. Never send an attachment known to render broken or partial: deploy to the canonical preview URL and say plainly that URL is the preview mechanism, or restructure the preview copy to one continuous scroll with every surface visible (2026-10-16: Dad's Workbench, the personal site, and Helios all failed the attachment route in one day).
+
 ## 2026-10-16 — continuous agent pass
 
 - `RULES.md`: new rule 64 in §14 — spatial views keep world anchors and a fixed up. Labels in a navigable spatial view (sphere, panorama, map, zoomable canvas) are projected from fixed world anchors every frame; declutter may only hide a label, never move it. Navigation is yaw/pitch in world coordinates with no roll: up stays world-up, pitch clamps just short of the poles, longitude wraps, steps scale near the poles — the full range stays reachable without flipping. QA the extremes, where projection and texture distortion show first (2026-10-15: a repositioning label placer and roll-prone navigation were rebuilt to this rule).

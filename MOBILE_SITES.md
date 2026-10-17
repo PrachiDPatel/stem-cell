@@ -46,6 +46,9 @@ is. This replaces tab labels.
 **Progressive disclosure is the density strategy.** Details/summary, collapsed
 groups (minimized by default), bottom sheets for editing. "Less scrolling"
 still holds — but it is achieved by hiding detail until asked, not by cramming.
+(This is the editorial-site strategy. A phone *tool* organized around records
+drills in instead — one thing per screen, no long scroll, no accordions:
+RULES.md rule 65.)
 
 **When compaction still leaves a page too long, split into more pages.** On the
 Rupal build she explicitly asked for the information sorted into more pages
