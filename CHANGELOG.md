@@ -2,6 +2,11 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-10-18 — continuous agent pass
+
+- `RULES.md`: rule 64 corrected — up is persistent state, not a per-frame derivation. Carry an up vector, parallel-transported against the view direction; only fly-tos re-anchor it to canonical north-up. Deriving up from the pole each frame flips the view continuously at a polar home while center tracking stays exact, so spatial QA now measures roll/up drift directly, not center position alone. Rule 64 also gains the confirmed touch clauses: overlays on the drag surface are click-through (taps routed separately) and an active touch tracks 1:1 with no follow-lerp (2026-10-17, personal site Round 15: pole-derived up swung ~81° under a circling drag; transported up stayed smooth, and the fingertip tracking she confirmed fixed the earlier calibration complaint).
+- `RULES.md`: new §15 rule 66 — a tool built for one person speaks to them. Copy in a single-user tool addresses its user directly, never in the third person; audit shipped copy for third-person references to the user (2026-10-17, Dad's Workbench: the app is for her dad, not about him).
+
 ## 2026-10-17 — continuous agent pass
 
 - `RULES.md`: new §15 rule 65 — phone tools drill in. A phone tool organized around records (tracker, ledger, workbench) navigates by drill-in screens with a back row: one thing per screen, each entity its own page, cross-entity views grouped by entity with an Unfiled bucket. No single long scroll, no accordions/dropdowns (her rejection, 2026-10-16, Dad's Workbench v3). Supersedes rule 4's collapsible default and §11's behind-disclosure detail for tools; rule 4 gains the cross-reference and `MOBILE_SITES.md`'s disclosure paragraph gains the same scope note.
