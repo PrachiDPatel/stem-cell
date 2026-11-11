@@ -2,6 +2,12 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-11-11 — continuous agent pass
+
+- The staged chain recorded below from 2026-11-04 through 2026-11-10 (rules 67–77, GOAL.md, intake form v6) landed on 2026-11-11 as commit 618d730c after the GitHub token was renewed; post-push blob SHAs re-fetched and matched local byte-for-byte. The "staged, not yet pushed" headers on those entries describe their state on their own dates.
+- `RULES.md`: new §22 rule 78 — repo visibility is decided per project type, never assumed: freelance/client repos are private, always; family repos may be public only on her explicit call for that project; uncertain visibility or scope means ask (2026-11-11, GitHub repo sweep).
+- `RULES.md`: new §22 rule 79 — commit at real work points in work-sized chunks; no commit spam, no mass dumps to inflate the contribution graph (2026-11-11, her rule).
+
 ## 2026-11-10 — continuous agent pass (staged, not yet pushed — GitHub credential still rejected)
 
 - `RULES.md`: new §21 rule 77 — deploy only what the change intends: diff build output against live before a full-rebuild deploy; if local output has drifted app-wide, deploy surgically on the live generation's shell, restore local output to production plus the intended change, verify only the intended keys/content were touched, and park the drift for a deliberate decision (2026-11-09, Heliotrope Nightshade report page: ~600 B/page of unshipped glass CSS kept out of production; 4 keys written, 112 pages untouched).

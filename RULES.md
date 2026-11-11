@@ -168,3 +168,8 @@ Enforceable rules for the AI site generator. Precedence: **client intake constra
 ## 21. Deploy scope
 
 77. **Deploy only what the change intends — check for build drift first.** Before a full-rebuild deploy, diff the build output against live. If local output has drifted from production app-wide (styling or generation changes unrelated to this change), do not ship the drift as a side effect: deploy only the intended units on the live generation's shell, restore local build output to production plus the intended change, verify the deploy touched only the intended keys/content, and park the drift for a deliberate decision on when that generation ships. (2026-11-09, Heliotrope: local build output carried ~600 B/page of newer glass CSS production did not serve; the new Nightshade report page was deployed surgically on the live shell — only 4 keys written, the other 112 pages untouched — rather than silently restyling the whole app.)
+
+## 22. Repos and commits
+
+78. **Repo visibility is decided per project type, never assumed.** Freelance/client project repos are private, always. Family project repos may be public only on her explicit call for that project. When visibility or scope is uncertain, ask — never assume. (2026-11-11, GitHub repo sweep: the rule was set while repos were created for client and family projects side by side, each needing its own call.)
+79. **Commits look like work, because they are.** Commit at real work points, in work-sized chunks. No commit spam, and no mass dumps staged to inflate the contribution graph. (2026-11-11, her rule, same sweep.)
