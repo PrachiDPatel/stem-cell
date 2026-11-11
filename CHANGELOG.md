@@ -2,6 +2,50 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-11-10 — continuous agent pass (staged, not yet pushed — GitHub credential still rejected)
+
+- `RULES.md`: new §21 rule 77 — deploy only what the change intends: diff build output against live before a full-rebuild deploy; if local output has drifted app-wide, deploy surgically on the live generation's shell, restore local output to production plus the intended change, verify only the intended keys/content were touched, and park the drift for a deliberate decision (2026-11-09, Heliotrope Nightshade report page: ~600 B/page of unshipped glass CSS kept out of production; 4 keys written, 112 pages untouched).
+
+## 2026-11-07 — continuous agent pass (staged, not yet pushed — GitHub credential still rejected)
+
+- `RULES.md`: new §20 rule 74 — calibrate register to the end user, not the client: name the end user and target register in the style guide before locking a direction; "fresh" fails at two poles (dark-tech gloomy, rounded-candy kiddish); motifs survive a register change, renderings don't. (Written into the local Stem Cell files by the 2026-11-06 Dad Depot build session on her order but missing from this chain; carried in by this pass.)
+- `RULES.md`: new §20 rule 75 — consolidation is zero-loss and zero-redundancy, conflicts flagged never silently resolved, audits prove it; credentials redacted in deploy-bound merges and a redacted copy never overwrites its source; sync conflicts overwrite neither side and deletions are reported, never mirrored (2026-11-06, Heliotrope consolidations + Drive sync).
+- `RULES.md`: new §20 rule 76 — a reusable or multi-user build ships free of its seed owner: audit manifest, seeds, defaults, dead code, and reachable prototype pages for first-owner leakage before delivery (2026-11-06, HOBBYDEX audit).
+- `RULES.md`: rule 46 refined — the loader gate is the protagonist surface's assets, not the whole site's: loader paints inline from first bytes, first-surface art gates release, hard ≤4s cap releases to fallbacks (2026-11-06, Medicine Garden loading fix, deployed).
+
+## 2026-11-06 — continuous agent pass (staged, not yet pushed — GitHub credential still rejected)
+
+- `RULES.md`: new §19 rule 72 — never lose her words: every writing surface (intakes, art-direction forms, planners) autosaves every input, restores on reopen, shows a saved indicator, and is persistence-tested before delivery; attachment-viewer localStorage is per-open ephemeral, so attached forms deliver by compile → paste back, never by a persistence promise. Supersedes the art-direction form's old "nothing saves" pattern.
+- `RULES.md`: new §19 rule 73 — discrete elements ship as true transparent cut-outs, alpha verified; baked backdrops and rectangular picture blocks fail.
+- `RULES.md`: rule 44 refined — script-inserted images are the class her phone viewer drops (static markup/CSS images load, even in lean files); every version she is shown ships under a fresh filename, and choices must be verified perceptibly different at phone scale (100% crops for sub-visible differences).
+
+## 2026-11-05 — continuous agent pass (staged, not yet pushed — GitHub credential still rejected)
+
+- `RULES.md`: rule 71 refined — the pre-deploy local execution check must also exercise the protagonist surface's primary controls (tap/click them and assert the intended panel, sheet, or state change opens), not just assert zero page errors and a clean render. A surface can render error-free while its hit regions are misrouted to the container behind it (2026-11-04, PillBox v7: the big-screen mesh carried its lid's kind tag, so every info tap toggled the lid instead of opening the detail sheet — found only by an automated tap sweep).
+
+## 2026-11-04 — continuous agent pass (staged, not yet pushed — GitHub credential still rejected)
+
+- `RULES.md`: new §18 rule 71 — a multi-file/module build gets a local execution check before it deploys. Byte-equality proves nothing about whether code runs; load it locally in a browser context that executes its modules, assert zero page errors and that the protagonist surface renders, then deploy (2026-11-04, PillBox: a one-token typo in a deployed module build killed all 3D on her phone — she caught it, not QA).
+- `RULES.md`: rule 44 gains the embedded-image clause — compress images before embedding in a preview attachment (small WebP, sized to display); heavy data URIs are silently dropped by the chat viewer even when the file is fine (2026-11-03, Medicine Garden: two ~170 KB images in a 672 KB file dropped; slimming to 17 KB / 72 KB WebP fixed it).
+
+## 2026-10-31 — continuous agent pass (staged, not yet pushed — GitHub credential still rejected)
+
+- `RULES.md`: new §17 rule 70 — seeded values are their own save path. Seed/sample records write through a different path than user-entered data and can collapse a real value to 0 on save/reload while form saves pass; verify seeded values survive a reload (2026-10-30, HOBBYDEX: legendary 300h card and SOURDOUGH 3h sample both collapsed to 0 in one day).
+- `RULES.md`: rule 69 gains the reset-only corollary — where a build keeps its own accounts, passwords are hash-only and recovery is a reset link/code, never a returned password, masked or otherwise (2026-10-30, HOBBYDEX).
+
+## 2026-10-25 — continuous agent pass
+
+- `RULES.md`: rule 68 refined before its first push — the hard-block/warning line is create-vs-edit, not just conflict-vs-implausible. Creating a new record that overlaps an existing one hard-blocks (existing record named, open-it-for-editing offered); editing an existing record into overlap warns only, and a record never counts against itself; a create that is both implausible and conflicting blocks (2026-10-24, Nightshade overlap build, verified in preview).
+
+## 2026-10-24 — continuous agent pass
+
+- `RULES.md`: new §15 rule 68 — validation warns, it doesn't trap. An implausible-but-enterable value in a phone tool gets a warning, not a hard block, because the user may need to save first and edit back into place; hard blocks are reserved for true conflicts such as an overlapping save (2026-10-24, Nightshade: a >20h sleep entry was fully blocked and she could not enter it to edit it back).
+- `RULES.md`: new §16 rule 69 — outsource trust on commerce builds. Hosted checkout only (no card data touches the site; PCI SAQ-A), platform-run customer accounts, processor-side fraud screening, and verify a platform's payment gateway operates in the client's country before recommending it (2026-10-23, Siam Soul: Shopify Payments is unavailable to Thailand-based businesses).
+
+## 2026-10-20 — continuous agent pass
+
+- `RULES.md`: new §15 rule 67 — a tool for organizing must let its user organize. Content on every surface is add/edit/delete-able by the user in the app; a read-only display of her own information fails even when the design is approved. Derived views rebuild from the organized state, and the state exports/imports (2026-10-19, Heliotrope fresh rebuild: V1 approved as "already way warmer," still the miss — she uses it for organization; V2 added Organize mode to every page).
+
 ## 2026-10-18 — continuous agent pass
 
 - `RULES.md`: rule 64 corrected — up is persistent state, not a per-frame derivation. Carry an up vector, parallel-transported against the view direction; only fly-tos re-anchor it to canonical north-up. Deriving up from the pole each frame flips the view continuously at a polar home while center tracking stays exact, so spatial QA now measures roll/up drift directly, not center position alone. Rule 64 also gains the confirmed touch clauses: overlays on the drag surface are click-through (taps routed separately) and an active touch tracks 1:1 with no follow-lerp (2026-10-17, personal site Round 15: pole-derived up swung ~81° under a circling drag; transported up stayed smooth, and the fingertip tracking she confirmed fixed the earlier calibration complaint).

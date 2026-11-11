@@ -1,0 +1,1166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Stem Cell · Field Intake</title>
+<style>
+  :root{
+    color-scheme:dark;
+    --bg:#0b120d; --surface:#101a12; --surface2:#0e160f;
+    --ink:#f0e9d4; --muted:#93a88e; --faint:#5c6f59;
+    --line:#223021; --leaf:#7fb069; --marigold:#e8b64c; --marigold-deep:#c08f2e;
+    --danger:#e07856;
+    --serif:Didot,"Bodoni MT","Playfair Display",Georgia,"Times New Roman",serif;
+    --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  ::selection{background:var(--marigold);color:#141a12}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:var(--sans);font-size:16px;line-height:1.5;padding-bottom:112px}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:radial-gradient(120% 55% at 50% 0%, rgba(64,110,72,.30), rgba(11,18,13,0) 70%)}
+  .bg-leaf{position:fixed;pointer-events:none;z-index:0;opacity:.5}
+
+  header.top{position:sticky;top:0;z-index:20;background:rgba(11,18,13,.94);
+    border-bottom:1px solid var(--line);padding:13px 20px 12px}
+  .brandrow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+  .brand{display:flex;align-items:baseline;gap:9px}
+  .wordmark{font-family:var(--serif);font-size:18px;letter-spacing:.01em}
+  .rec{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);text-transform:uppercase}
+  .count{font-family:var(--mono);font-size:12px;letter-spacing:.12em;color:var(--muted);white-space:nowrap}
+  .vine{position:relative;height:20px}
+  .vine::before{content:"";position:absolute;left:0;right:0;top:9px;height:2px;background:var(--line);border-radius:2px}
+  .stem-fill{position:absolute;left:0;top:9px;height:2px;width:0;border-radius:2px;
+    background:linear-gradient(90deg,var(--leaf),var(--marigold));
+    box-shadow:0 0 8px rgba(232,182,76,.35);transition:width .4s ease}
+  .vine .lv{position:absolute;top:10px;transform:translate(-50%,-50%) scale(.3);opacity:0;
+    transition:opacity .45s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
+  .vine .lv.lit{opacity:1;transform:translate(-50%,-50%) scale(1)}
+  .vine .lv svg{display:block;filter:drop-shadow(0 0 4px rgba(127,176,105,.7))}
+
+  main{max-width:680px;margin:0 auto;padding:30px 24px 8px;position:relative;z-index:1}
+  .step{display:none}
+  .step.active{display:block;animation:rise .38s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  .kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);margin:0 0 18px}
+  .kicker b{color:var(--marigold);font-weight:700}
+  h2.q{font-family:var(--serif);font-weight:400;font-size:42px;line-height:1.08;
+    letter-spacing:.003em;margin:0 0 14px;text-wrap:balance}
+  h2.q .glow{color:var(--marigold);text-shadow:0 0 26px rgba(232,182,76,.45)}
+  .lede{margin:0 0 30px;font-size:15px;color:var(--muted);max-width:42ch;line-height:1.6}
+
+  .field{margin-bottom:18px}.field:last-child{margin-bottom:0}
+  label.lbl{display:block;font-family:var(--mono);font-size:10.5px;font-weight:700;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:9px}
+  label.lbl .opt{font-family:var(--sans);font-weight:400;letter-spacing:0;text-transform:none;
+    color:var(--faint);font-size:12.5px;margin-left:7px}
+  input[type=text],input[type=email],input[type=tel],input[type=url],input[type=time],select,textarea{
+    width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:8px;
+    font-size:16px;font-family:var(--sans);color:var(--ink);background:var(--surface)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--marigold);
+    box-shadow:0 0 0 2px rgba(232,182,76,.22),0 0 18px rgba(232,182,76,.12)}
+  textarea{min-height:96px;resize:vertical;line-height:1.55}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .err{border-color:var(--danger)!important}
+  .err-msg{display:none;font-size:12.5px;color:var(--danger);margin-top:6px}
+  .field.invalid .err-msg{display:block}
+
+  .hero-q{margin:0 0 26px}
+  .hero-q .bigin{background:transparent;border:none;border-bottom:2px solid var(--line);
+    border-radius:0;padding:10px 2px;font-size:30px;width:100%;color:var(--ink);
+    font-family:var(--serif)}
+  .hero-q .bigin:focus{outline:none;border-color:var(--marigold);box-shadow:0 12px 24px -18px rgba(232,182,76,.5)}
+  .hero-q .bigin::placeholder{color:#3d4a3b}
+  .hero-q .cap{margin-top:10px;font-size:13px;color:var(--faint)}
+
+  .welcome{position:relative;overflow:hidden}
+  .sprout{margin:8px 0 26px;filter:drop-shadow(0 0 22px rgba(127,176,105,.55))}
+  .pollen-field{position:absolute;inset:0;pointer-events:none}
+  .pollen-field span{position:absolute;border-radius:50%;
+    background:radial-gradient(circle,rgba(232,182,76,.9),rgba(232,182,76,0) 70%);
+    animation:drift linear infinite}
+  .pollen-field span:nth-child(1){width:9px;height:9px;left:12%;bottom:-4%;animation-duration:11s;animation-delay:0s}
+  .pollen-field span:nth-child(2){width:6px;height:6px;left:32%;bottom:-4%;animation-duration:14s;animation-delay:3s}
+  .pollen-field span:nth-child(3){width:12px;height:12px;left:55%;bottom:-4%;animation-duration:10s;animation-delay:1.5s}
+  .pollen-field span:nth-child(4){width:5px;height:5px;left:74%;bottom:-4%;animation-duration:16s;animation-delay:5s}
+  .pollen-field span:nth-child(5){width:8px;height:8px;left:88%;bottom:-4%;animation-duration:12s;animation-delay:2s}
+  .pollen-field span:nth-child(6){width:6px;height:6px;left:22%;bottom:-4%;animation-duration:15s;animation-delay:7s}
+  .pollen-field span:nth-child(7){width:10px;height:10px;left:64%;bottom:-4%;animation-duration:13s;animation-delay:4s}
+  @keyframes drift{
+    0%{transform:translateY(0) translateX(0);opacity:0}
+    12%{opacity:.75}
+    85%{opacity:.5}
+    100%{transform:translateY(-560px) translateX(36px);opacity:0}
+  }
+  .fieldnote{border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:30px 0;
+    background:var(--surface2);box-shadow:inset 0 0 30px rgba(64,110,72,.12)}
+  .fieldnote .fn-k{font-family:var(--mono);font-size:10px;letter-spacing:.18em;color:var(--marigold);
+    text-transform:uppercase;margin-bottom:10px}
+  .fieldnote p{margin:0;font-size:14px;line-height:1.65;color:var(--muted)}
+  .fieldnote p b{color:var(--ink);font-weight:600}
+  .wmeta{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--faint);
+    text-transform:uppercase;margin:34px 0 0}
+
+  .type-fork{margin:30px 0 0}
+  .type-fork .tf-q{font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;
+    color:var(--muted);margin-bottom:14px}
+  .type-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .type-card{border:1px solid var(--line);border-radius:10px;padding:20px 12px;background:var(--surface);
+    cursor:pointer;text-align:center;transition:border-color .15s,box-shadow .2s,transform .12s}
+  .type-card:active{transform:scale(.97)}
+  .type-card .tc-ic{font-family:var(--serif);font-size:26px;display:block;margin-bottom:8px}
+  .type-card b{display:block;font-size:16px;margin-bottom:6px}
+  .type-card span{font-size:12.5px;color:var(--muted);line-height:1.5;display:block}
+  .type-card.sel{border:2px solid var(--marigold);margin:-1px;box-shadow:0 0 18px rgba(232,182,76,.3)}
+  .type-cards.pulse .type-card{animation:cardpulse .5s ease}
+  @keyframes cardpulse{0%,100%{transform:none}30%{transform:scale(1.03)}}
+
+  .theme-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .theme{border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;background:var(--surface);
+    transition:transform .15s ease}
+  .theme:active{transform:scale(.96)}
+  .theme.sel{border:2px solid var(--marigold);margin:-1px;box-shadow:0 0 16px rgba(232,182,76,.25)}
+  .theme .tbg{height:46px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .theme .tbg span{width:17px;height:17px;border-radius:50%;border:1.5px solid rgba(255,255,255,.8)}
+  .theme small{display:block;padding:7px 2px;font-family:var(--mono);font-size:9.5px;font-weight:700;
+    letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--muted)}
+  .theme.sel small{color:var(--ink)}
+  .custom-colors{display:none;gap:12px;margin-top:12px}
+  .custom-colors.show{display:grid;grid-template-columns:1fr 1fr}
+  .colorwell{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted)}
+  input[type=color]{width:44px;height:40px;border:1px solid var(--line);border-radius:8px;padding:2px;background:var(--surface)}
+
+  .font-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .fontc{border:1px solid var(--line);border-radius:8px;padding:14px;cursor:pointer;background:var(--surface);text-align:center}
+  .fontc.sel{border:2px solid var(--marigold);margin:-1px;box-shadow:0 0 16px rgba(232,182,76,.25)}
+  .fontc .ag{font-size:30px;display:block;margin-bottom:6px;line-height:1;color:var(--ink)}
+  .fontc small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--muted)}
+  .f-modern .ag{font-family:-apple-system,Helvetica,sans-serif;font-weight:700}
+  .f-friendly .ag{font-family:ui-rounded,"SF Pro Rounded",-apple-system,sans-serif;font-weight:700}
+  .f-elegant .ag{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-style:italic}
+  .f-bold .ag{font-family:-apple-system,Helvetica,sans-serif;font-weight:800;letter-spacing:-.02em}
+  .f-editorial .ag{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+  .f-mono .ag{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+  .f-light .ag{font-family:-apple-system,Helvetica,sans-serif;font-weight:300;letter-spacing:.04em}
+  .f-caps .ag{font-family:-apple-system,Helvetica,sans-serif;font-weight:800;text-transform:uppercase;
+    letter-spacing:.06em;font-size:24px}
+
+  .seg-lbl{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);margin:0 0 9px}
+  .flat-opts{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap}
+  .flat-opts button{flex:1 1 0;border:1px solid var(--line);background:var(--surface);border-radius:8px;
+    padding:12px 6px;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;font-family:var(--sans);
+    min-width:70px;transition:all .15s ease}
+  .flat-opts button.sel{background:var(--marigold);border-color:var(--marigold);color:#141a12;
+    box-shadow:0 0 14px rgba(232,182,76,.35)}
+
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+  .hero-c{border:1px solid var(--line);border-radius:8px;padding:10px;cursor:pointer;background:var(--surface);text-align:center}
+  .hero-c.sel{border:2px solid var(--marigold);margin:-1px;box-shadow:0 0 16px rgba(232,182,76,.25)}
+  .hero-c .sk{height:50px;border-radius:5px;background:var(--bg);margin-bottom:8px;position:relative;overflow:hidden;border:1px solid var(--line)}
+  .hero-c .sk::after{content:"";position:absolute;background:#4a5a47;border-radius:2px}
+  .h-centered .sk::after{left:24%;right:24%;top:14px;height:7px;box-shadow:0 13px 0 #4a5a47}
+  .h-split .sk::after{left:10%;top:10px;bottom:10px;width:26%;box-shadow:32px 0 0 #4a5a47}
+  .h-full .sk::after{inset:7px}
+  .hero-c small{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--muted)}
+
+  .picks{border-top:1px solid var(--line)}
+  .pick{display:flex;align-items:center;gap:13px;padding:14px 2px;border-bottom:1px solid var(--line);
+    cursor:pointer;font-size:16px;transition:background .15s}
+  .pick:active{background:rgba(127,176,105,.08)}
+  .pick input{position:absolute;opacity:0;pointer-events:none}
+  .pick .box{width:21px;height:21px;flex:0 0 auto;border:1.5px solid var(--faint);border-radius:6px;
+    position:relative;background:transparent;transition:background .15s,border-color .15s,box-shadow .15s}
+  .pick .box::after{content:"";position:absolute;left:6.5px;top:3px;width:5px;height:9px;
+    border:solid #141a12;border-width:0 2.5px 2.5px 0;transform:rotate(42deg);opacity:0}
+  .pick.on .box{background:var(--marigold);border-color:var(--marigold);box-shadow:0 0 10px rgba(232,182,76,.4)}
+  .pick.on .box::after{opacity:1}
+  .pick .blabel{flex:1}
+  .pick:not(.on) .blabel{color:var(--muted)}
+
+  .int-group{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--faint);margin:22px 0 2px}
+  .int-group:first-of-type{margin-top:0}
+  .int-row{border-bottom:1px solid var(--line);padding:15px 2px;transition:background .15s}
+  .int-row.on .int-top b{color:var(--marigold)}
+  .int-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .int-top b{font-size:15.5px;display:block;font-weight:600}
+  .int-top span{font-size:13px;color:var(--muted);display:block;margin-top:3px;line-height:1.5}
+  .int-field{display:none;margin-top:12px}
+  .int-row.on .int-field.has-input{display:block;animation:rise .3s ease}
+  .toggle{position:relative;width:48px;height:28px;flex:0 0 auto}
+  .toggle input{opacity:0;width:100%;height:100%;position:absolute;margin:0;cursor:pointer;z-index:2}
+  .toggle .tk{position:absolute;inset:0;background:#2a3a2c;border-radius:8px;transition:.2s}
+  .toggle .tk::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;
+    background:#8b978a;border-radius:6px;transition:.2s}
+  .toggle input:checked + .tk{background:var(--marigold);box-shadow:0 0 14px rgba(232,182,76,.5)}
+  .toggle input:checked + .tk::after{left:23px;background:#141a12}
+
+  .dyn-row{border:1px solid var(--line);border-radius:8px;padding:15px;margin-bottom:10px;
+    background:var(--surface);position:relative;animation:rise .3s ease}
+  .dyn-row .rm{position:absolute;top:6px;right:6px;border:none;background:none;color:var(--faint);
+    font-size:20px;line-height:1;padding:8px;cursor:pointer}
+  .add-btn{width:100%;padding:13px;border:1px dashed var(--line);border-radius:8px;background:none;
+    color:var(--marigold);font-size:14px;font-weight:700;cursor:pointer;font-family:var(--sans)}
+
+  .hour-row{padding:13px 2px;border-bottom:1px solid var(--line)}
+  .hour-row:last-child{border-bottom:none}
+  .hour-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .hour-head .day{font-size:15.5px;font-weight:600}
+  .hour-row .times{display:flex;gap:8px;align-items:center}
+  .hour-row .times input{padding:11px;font-size:15px;flex:1;min-width:0}
+  .hour-row .times span{color:var(--faint);font-size:13px;flex:0 0 auto;font-family:var(--mono)}
+  .hour-row.closed .times{opacity:.3;pointer-events:none}
+  .hour-row.closed .hour-head .day{color:var(--faint);text-decoration:line-through}
+
+  .thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+  .thumbs img{width:60px;height:60px;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+  .file-btn{display:inline-block;padding:12px 16px;border:1px solid var(--line);border-radius:8px;
+    background:var(--surface);font-size:14px;font-weight:600;cursor:pointer;color:var(--ink)}
+  input[type=file]{display:none}
+
+  .need-card{border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:14px;
+    background:var(--surface2)}
+  .need-card .nc-k{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.16em;
+    text-transform:uppercase;margin-bottom:6px}
+  .need-card.must .nc-k{color:var(--marigold)}
+  .need-card.want .nc-k{color:var(--leaf)}
+  .need-card p{margin:0 0 12px;font-size:13.5px;color:var(--muted);line-height:1.55}
+  .need-card.must{border-left:3px solid var(--marigold)}
+  .need-card.want{border-left:3px solid var(--leaf)}
+
+  .rev-row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:14px 2px;border-bottom:1px solid var(--line);font-size:14px}
+  .rev-row:last-child{border-bottom:none}
+  .rev-row .k{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);flex:0 0 auto}
+  .rev-row .v{color:var(--faint);text-align:right;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rev-row .v .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;
+    vertical-align:-1px;border:1px solid rgba(0,0,0,.4)}
+  .rev-edit{flex:0 0 auto;border:none;background:none;color:var(--marigold);font-size:13.5px;
+    font-weight:700;cursor:pointer;padding:6px;font-family:var(--sans)}
+
+  .actionbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(11,18,13,.96);
+    border-top:1px solid var(--line);padding:12px 24px calc(12px + env(safe-area-inset-bottom))}
+  .actionbar .inner{max-width:680px;margin:0 auto;display:flex;gap:16px;align-items:center}
+  .btn-back{flex:0 0 auto;border:none;background:none;color:var(--muted);
+    font-size:15px;font-weight:600;cursor:pointer;display:none;padding:16px 4px;font-family:var(--sans)}
+  .btn-back.show{display:block}
+  .btn-next{flex:1;padding:17px;border:none;border-radius:8px;background:var(--marigold);color:#141a12;
+    font-size:16.5px;font-weight:800;cursor:pointer;font-family:var(--sans);letter-spacing:.01em;
+    box-shadow:0 6px 26px rgba(232,182,76,.35);transition:transform .12s ease,box-shadow .2s ease}
+  .btn-next:active{background:var(--marigold-deep);transform:scale(.98)}
+
+  .overlay{display:none;position:fixed;inset:0;z-index:50;background:var(--bg);
+    overflow-y:auto;padding:28px 24px calc(24px + env(safe-area-inset-bottom))}
+  .overlay.show{display:block}
+  .overlay .wrap{max-width:680px;margin:0 auto;position:relative;z-index:1}
+  .overlay h2{font-family:var(--serif);font-weight:400;font-size:38px;margin:16px 0 10px}
+  .overlay h2 .glow{color:var(--marigold);text-shadow:0 0 26px rgba(232,182,76,.45)}
+  .overlay .sub{color:var(--muted);font-size:14px;margin:0 0 18px;line-height:1.6}
+  pre.json{background:#070c08;color:#cfd8c8;border:1px solid var(--line);border-radius:8px;padding:16px;
+    font-size:12.5px;line-height:1.55;overflow-x:auto;white-space:pre;font-family:var(--mono)}
+  .btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+  .btnrow button,.btnrow a{padding:15px;border-radius:8px;font-size:15px;font-weight:700;cursor:pointer;
+    text-align:center;font-family:var(--sans)}
+  .btn-copy{background:var(--marigold);color:#141a12;border:none;box-shadow:0 6px 22px rgba(232,182,76,.3)}
+  .btn-dl{background:var(--surface);color:var(--ink);border:1px solid var(--line);text-decoration:none;display:block}
+  .btn-new{width:100%;margin-top:10px;background:none;border:none;color:var(--faint);font-size:14px;
+    padding:10px;cursor:pointer;font-family:var(--sans)}
+  .copied{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:var(--marigold);color:#141a12;
+    padding:10px 18px;border-radius:8px;font-size:14px;font-weight:700;display:none;z-index:60}
+  .copied.show{display:block}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<svg class="bg-leaf" style="top:8%;right:-70px" width="280" height="280" viewBox="0 0 100 100">
+  <path d="M50 4 C86 30 88 68 50 96 C12 68 14 30 50 4 Z" fill="#0f1a12"/>
+  <path d="M50 10 L50 90" stroke="#14231a" stroke-width="2"/>
+</svg>
+<svg class="bg-leaf" style="bottom:4%;left:-80px" width="320" height="320" viewBox="0 0 100 100">
+  <path d="M50 4 C86 30 88 68 50 96 C12 68 14 30 50 4 Z" fill="#0e1811"/>
+  <path d="M50 10 L50 90" stroke="#132117" stroke-width="2"/>
+</svg>
+
+<header class="top">
+  <div class="brandrow">
+    <div class="brand"><span class="wordmark">Stem Cell</span><span class="rec">/ field intake</span></div>
+    <div class="count" id="stepCount">— / 12</div>
+  </div>
+  <div class="vine"><div class="stem-fill" id="vineFill"></div><div id="vineLeaves"></div></div>
+</header>
+
+<main id="wizard">
+
+  <!-- 0 WELCOME + FORK -->
+  <div class="step welcome" data-title="Welcome" data-for="both" data-fork="1">
+    <div class="pollen-field"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <p class="kicker">Stem Cell · <b>field intake</b></p>
+    <div class="sprout">
+      <svg width="62" height="62" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 44 C24 32 24 24 24 15" stroke="#7fb069" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M24 30 C16 28 11 22 10 14 C19 15 24 20 24 30 Z" fill="#7fb069"/>
+        <path d="M24 22 C32 20 37 14 38 6 C29 7 24 12 24 22 Z" fill="#7fb069"/>
+        <circle cx="24" cy="44" r="3" fill="#e8b64c"/>
+      </svg>
+    </div>
+    <h2 class="q">One seed.<br><span class="glow">Any flower.</span></h2>
+    <p class="lede" id="welcomeLede">A few minutes, with them on the phone. Skip whatever doesn't apply.</p>
+    <div class="fieldnote">
+      <div class="fn-k">Field note</div>
+      <p>At every shoot tip sits the <b>meristem</b> — the plant's cluster of stem cells. Undifferentiated. Given the right signals it can become <b>root, stem, leaf, or bloom</b> — one seed, any flower. This intake is the meristem. The website is whatever grows.</p>
+    </div>
+    <div class="type-fork">
+      <div class="tf-q">What are we growing?</div>
+      <div class="type-cards" id="typeCards">
+        <div class="type-card" data-type="business">
+          <span class="tc-ic">❦</span>
+          <b>Business</b>
+          <span>For a shop, studio, or service. Hours, booking, menus, the works.</span>
+        </div>
+        <div class="type-card" data-type="personal">
+          <span class="tc-ic">✿</span>
+          <b>Personal</b>
+          <span>For a person. Bio, portfolio, links, gallery.</span>
+        </div>
+      </div>
+    </div>
+    <p class="wmeta" id="welcomeMeta">pick one to begin</p>
+  </div>
+
+  <!-- 1a THE SEED (business) -->
+  <div class="step" data-title="The seed" data-for="business">
+    <p class="kicker">01 · <b>the seed</b></p>
+    <h2 class="q">What are<br>we <span class="glow">planting?</span></h2>
+    <div class="hero-q" data-req="business_name">
+      <input type="text" class="bigin" id="f-bizname" placeholder="Business name" autocomplete="off">
+      <div class="cap">The name on the door — becomes the site title and the Google listing.</div>
+      <div class="err-msg">We need a business name to continue.</div>
+    </div>
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-biztype">Business type</label>
+        <select id="f-biztype">
+          <option>Salon / Barbershop</option><option>Restaurant / Café</option>
+          <option>Retail / Boutique</option><option>Fitness / Wellness</option>
+          <option>Home services</option><option>Professional services</option>
+          <option>Creative / Portfolio</option><option>Other</option>
+        </select></div>
+      <div class="field"><label class="lbl" for="f-tagline">Tagline<span class="opt">optional</span></label>
+        <input type="text" id="f-tagline" placeholder="Cuts, color & good energy" autocomplete="off"></div>
+    </div>
+    <div class="field"><label class="lbl" for="f-address">Street address<span class="opt">optional</span></label>
+      <input type="text" id="f-address" placeholder="123 Peachtree St NE" autocomplete="off"></div>
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-city">City</label>
+        <input type="text" id="f-city" placeholder="Atlanta" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="f-state">State</label>
+        <input type="text" id="f-state" placeholder="GA" maxlength="2" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <!-- 1b THE SEEDLING (personal) -->
+  <div class="step" data-title="The seedling" data-for="personal">
+    <p class="kicker">01 · <b>the seedling</b></p>
+    <h2 class="q">Who's it<br><span class="glow">for?</span></h2>
+    <div class="hero-q" data-req="person_name">
+      <input type="text" class="bigin" id="f-pname" placeholder="Their name" autocomplete="off">
+      <div class="cap">Becomes the site title — the name in the biggest type.</div>
+      <div class="err-msg">We need a name to continue.</div>
+    </div>
+    <div class="field"><label class="lbl" for="f-ptagline">Tagline<span class="opt">optional</span></label>
+      <input type="text" id="f-ptagline" placeholder="Poet, plant mom, chaos agent" autocomplete="off"></div>
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-pcity">City<span class="opt">optional</span></label>
+        <input type="text" id="f-pcity" placeholder="Atlanta" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="f-pstate">State<span class="opt">optional</span></label>
+        <input type="text" id="f-pstate" placeholder="GA" maxlength="2" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <!-- 2a THE ROOTS (business) -->
+  <div class="step" data-title="The roots" data-for="business">
+    <p class="kicker">02 · <b>the roots</b></p>
+    <h2 class="q">How do customers<br><span class="glow">reach them?</span></h2>
+    <p class="lede">Phone, email, socials — these live in the header, the footer, and the contact block.</p>
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-phone">Phone</label>
+        <input type="tel" id="f-phone" placeholder="(404) 555-0123" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="f-email">Email</label>
+        <input type="email" id="f-email" placeholder="hello@business.com" autocomplete="off"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-ig">Instagram<span class="opt">optional</span></label>
+        <input type="text" id="f-ig" placeholder="@handle" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="f-fb">Facebook<span class="opt">optional</span></label>
+        <input type="text" id="f-fb" placeholder="Page name or URL" autocomplete="off"></div>
+    </div>
+    <div class="field"><label class="lbl" for="f-tt">TikTok<span class="opt">optional</span></label>
+      <input type="text" id="f-tt" placeholder="@handle" autocomplete="off"></div>
+  </div>
+
+  <!-- 2b THE ROOTS (personal) -->
+  <div class="step" data-title="The roots" data-for="personal">
+    <p class="kicker">02 · <b>the roots</b></p>
+    <h2 class="q">Where can people<br><span class="glow">find them?</span></h2>
+    <p class="lede">Email and socials — these live in the header, the footer, and the contact block.</p>
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-pemail">Email</label>
+        <input type="email" id="f-pemail" placeholder="hello@name.com" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="f-pig">Instagram<span class="opt">optional</span></label>
+        <input type="text" id="f-pig" placeholder="@handle" autocomplete="off"></div>
+    </div>
+    <div class="row2">
+      <div class="field"><label class="lbl" for="f-px">X / Twitter<span class="opt">optional</span></label>
+        <input type="text" id="f-px" placeholder="@handle" autocomplete="off"></div>
+      <div class="field"><label class="lbl" for="f-plinkedin">LinkedIn<span class="opt">optional</span></label>
+        <input type="text" id="f-plinkedin" placeholder="Profile URL" autocomplete="off"></div>
+    </div>
+  </div>
+
+  <!-- 3a THE GRAFT (business) -->
+  <div class="step" data-title="The graft" data-for="business">
+    <p class="kicker">03 · <b>the graft</b></p>
+    <h2 class="q">What are they<br>already <span class="glow">paying for?</span></h2>
+    <p class="lede">In grafting, new growth is joined to established stock. Flip on their booking, ordering, or payment tools and we'll join the site to them instead of regrowing it.</p>
+    <div id="integrations"></div>
+  </div>
+
+  <!-- 3b THE GRAFT (personal, light) -->
+  <div class="step" data-title="The graft" data-for="personal">
+    <p class="kicker">03 · <b>the graft</b></p>
+    <h2 class="q">What should it<br><span class="glow">plug into?</span></h2>
+    <p class="lede">Small living additions, grafted on. Flip on whatever applies.</p>
+    <div id="integrationsP"></div>
+  </div>
+
+  <!-- 4 THE BLOOM (both) -->
+  <div class="step" data-title="The bloom" data-for="both">
+    <p class="kicker">04 · <b>the bloom</b></p>
+    <h2 class="q">What should<br>it <span class="glow">look like?</span></h2>
+    <p class="lede">Start from a theme and a mood. Everything stays tweakable until launch.</p>
+    <div class="field"><label class="lbl">Theme</label>
+      <div class="theme-grid" id="themes"></div>
+      <div class="custom-colors" id="customColors">
+        <div class="colorwell"><input type="color" id="f-c1" value="#2e5b3f"><span>Primary</span></div>
+        <div class="colorwell"><input type="color" id="f-c2" value="#c07f16"><span>Accent</span></div>
+      </div>
+    </div>
+    <p class="seg-lbl">Mood</p>
+    <div class="flat-opts" id="segMood">
+      <button type="button" data-v="calm" class="sel">Calm</button>
+      <button type="button" data-v="bold">Bold</button>
+      <button type="button" data-v="playful">Playful</button>
+      <button type="button" data-v="luxe">Luxe</button>
+    </div>
+    <div class="field"><label class="lbl">Type</label><div class="font-grid" id="fonts"></div></div>
+    <p class="seg-lbl">Light or dark</p>
+    <div class="flat-opts" id="segMode">
+      <button type="button" data-v="light" class="sel">Light</button>
+      <button type="button" data-v="dark">Dark</button>
+    </div>
+  </div>
+
+  <!-- 5 THE OPENING (both) -->
+  <div class="step" data-title="The opening" data-for="both">
+    <p class="kicker">05 · <b>the opening</b></p>
+    <h2 class="q">How does<br>it <span class="glow">open?</span></h2>
+    <p class="lede">The first screen a visitor sees — layout, a face for the site, and the sites they admire.</p>
+    <div class="field"><label class="lbl">First impression</label><div class="hero-grid" id="heros"></div></div>
+    <p class="seg-lbl">Buttons</p>
+    <div class="flat-opts" id="segBtn">
+      <button type="button" data-v="pill" class="sel">Pill</button>
+      <button type="button" data-v="rounded">Rounded</button>
+      <button type="button" data-v="sharp">Sharp</button>
+    </div>
+    <p class="seg-lbl">Card corners</p>
+    <div class="flat-opts" id="segCorners">
+      <button type="button" data-v="soft" class="sel">Soft</button>
+      <button type="button" data-v="sharp">Sharp</button>
+    </div>
+    <div class="row2">
+      <div class="field"><label class="lbl">Portrait or logo<span class="opt">optional</span></label>
+        <label class="file-btn" for="f-logo">Choose image…</label>
+        <input type="file" id="f-logo" accept="image/*">
+        <div class="thumbs" id="logoThumb"></div></div>
+      <div class="field"><label class="lbl" for="f-refs">Sites they like<span class="opt">optional</span></label>
+        <textarea id="f-refs" style="min-height:64px" placeholder="https://… (one per line)"></textarea></div>
+    </div>
+  </div>
+
+  <!-- 6a THE BRANCHES (business) -->
+  <div class="step" data-title="The branches" data-for="business">
+    <p class="kicker">06 · <b>the branches</b></p>
+    <h2 class="q">Which sections<br><span class="glow">grow?</span></h2>
+    <p class="lede">They'll appear on the page in this order.</p>
+    <div class="picks" id="blocks"></div>
+  </div>
+
+  <!-- 6b THE BRANCHES (personal) -->
+  <div class="step" data-title="The branches" data-for="personal">
+    <p class="kicker">06 · <b>the branches</b></p>
+    <h2 class="q">Which sections<br><span class="glow">grow?</span></h2>
+    <p class="lede">They'll appear on the page in this order.</p>
+    <div class="picks" id="blocksP"></div>
+  </div>
+
+  <!-- 7a THE FRUIT (business) -->
+  <div class="step" data-title="The fruit" data-for="business">
+    <p class="kicker">07 · <b>the fruit</b></p>
+    <h2 class="q">What does<br>it <span class="glow">sell?</span></h2>
+    <p class="lede">One row per service or menu item. Skip it if there's nothing to list.</p>
+    <div id="services"></div>
+    <button class="add-btn" id="addService" type="button">+ Add service / item</button>
+  </div>
+
+  <!-- 7b THE HARVEST (personal) -->
+  <div class="step" data-title="The harvest" data-for="personal">
+    <p class="kicker">07 · <b>the harvest</b></p>
+    <h2 class="q">What should it<br><span class="glow">show off?</span></h2>
+    <p class="lede">One row per project, piece, or proud thing. Link optional.</p>
+    <div id="showcase"></div>
+    <button class="add-btn" id="addShowcase" type="button">+ Add thing</button>
+  </div>
+
+  <!-- 8 THE SEASONS (business only) -->
+  <div class="step" data-title="The seasons" data-for="business">
+    <p class="kicker">08 · <b>the seasons</b></p>
+    <h2 class="q">When is<br>it <span class="glow">open?</span></h2>
+    <p class="lede">Flip a day off, or set the hours.</p>
+    <div id="hours"></div>
+  </div>
+
+  <!-- 9a/8b THE POLLEN (business) -->
+  <div class="step" data-title="The pollen" data-for="business">
+    <p class="kicker">09 · <b>the pollen</b></p>
+    <h2 class="q">What should<br>the site <span class="glow">say?</span></h2>
+    <p class="lede">The words that drift out and pull people in. Rough is fine — everything gets polished before it goes live.</p>
+    <div class="field"><label class="lbl" for="f-about">About<span class="opt">optional</span></label>
+      <textarea id="f-about" placeholder="The story, what makes them different…"></textarea></div>
+    <div class="field"><label class="lbl">Testimonials<span class="opt">optional</span></label>
+      <div id="testimonials"></div>
+      <button class="add-btn" id="addTestimonial" type="button">+ Add testimonial</button></div>
+  </div>
+
+  <!-- 8b THE POLLEN (personal) -->
+  <div class="step" data-title="The pollen" data-for="personal">
+    <p class="kicker">08 · <b>the pollen</b></p>
+    <h2 class="q">What should<br>the site <span class="glow">say?</span></h2>
+    <p class="lede">The bio, in their own words if possible. Rough is fine — everything gets polished before it goes live.</p>
+    <div class="field"><label class="lbl" for="f-pbio">Bio<span class="opt">optional</span></label>
+      <textarea id="f-pbio" placeholder="Who they are, what they're into, what they're up to…"></textarea></div>
+    <div class="field"><label class="lbl">Kind words<span class="opt">optional</span></label>
+      <div id="kindwords"></div>
+      <button class="add-btn" id="addKindword" type="button">+ Add kind word</button></div>
+  </div>
+
+  <!-- 10a/9b THE PRESSING (both) -->
+  <div class="step" data-title="The pressing" data-for="both">
+    <p class="kicker"><span class="pnum">10</span> · <b>the pressing</b></p>
+    <h2 class="q">Any photos<br>to <span class="glow">press?</span></h2>
+    <p class="lede">Reference photos for the gallery and the hero, pressed flat for the record.</p>
+    <div class="field"><label class="lbl">Photos<span class="opt">optional</span></label>
+      <label class="file-btn" for="f-photos">Choose photos…</label>
+      <input type="file" id="f-photos" accept="image/*" multiple>
+      <div class="thumbs" id="photoThumbs"></div></div>
+  </div>
+
+  <!-- 11a/10b SUN & WATER (both) -->
+  <div class="step" data-title="Sun and water" data-for="both">
+    <p class="kicker"><span class="pnum">11</span> · <b>sun &amp; water</b></p>
+    <h2 class="q">What does<br>it <span class="glow">need?</span></h2>
+    <p class="lede">Sun and water first — the site isn't done without these. Then the nice-to-haves, if time allows.</p>
+    <div class="need-card must">
+      <div class="nc-k">Must-haves</div>
+      <p>Non-negotiable. The site doesn't ship until these are true.</p>
+      <textarea id="f-must" style="min-height:110px" placeholder="The vibe in three words, the one page it must have…"></textarea>
+    </div>
+    <div class="need-card want">
+      <div class="nc-k">Nice-to-haves</div>
+      <p>Only if time and budget allow. No promises.</p>
+      <textarea id="f-want" style="min-height:110px" placeholder="A blog, a guestbook, confetti…"></textarea>
+    </div>
+  </div>
+
+  <!-- 12a/11b HERBARIUM SHEET (both) -->
+  <div class="step" data-title="Herbarium sheet" data-for="both">
+    <p class="kicker"><span class="pnum">12</span> · <b>herbarium sheet</b></p>
+    <h2 class="q">Read it<br><span class="glow">back.</span></h2>
+    <p class="lede">One last look before this seed goes in the ground.</p>
+    <div id="reviewRows"></div>
+    <div class="field" style="margin-top:22px"><label class="lbl" for="f-by">Collected by</label>
+      <input type="text" id="f-by" value="Prachi" autocomplete="off"></div>
+  </div>
+
+</main>
+
+<div class="actionbar"><div class="inner">
+  <button class="btn-back" id="backBtn" type="button">← Back</button>
+  <button class="btn-next" id="nextBtn" type="button">Plant it →</button>
+</div></div>
+
+<div class="overlay" id="overlay">
+  <div class="wrap">
+    <p class="kicker">Stem Cell · <b>pipeline input</b></p>
+    <h2><span class="glow">Planted.</span></h2>
+    <p class="sub">This JSON is the seed packet for the pipeline. Copy it or download it — the filename carries the slug.</p>
+    <pre class="json" id="jsonOut"></pre>
+    <div class="btnrow">
+      <button class="btn-copy" id="copyBtn" type="button">Copy JSON</button>
+      <a class="btn-dl" id="dlBtn" href="#">Download .json</a>
+    </div>
+    <button class="btn-new" id="newBtn" type="button">← Back to form</button>
+  </div>
+</div>
+<div class="copied" id="copied">Copied ✓</div>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const val = id => $(id).value.trim();
+const $$ = (sel, root) => Array.from((root||document).querySelectorAll(sel));
+
+/* ============ TYPE FORK ============ */
+let siteType = null;
+let flowSteps = [];
+let cur = 0;
+const allSteps = $$(".step");
+
+function stepNum(step){
+  // 1-based number within the current flow (welcome = 0 shown as —)
+  return flowSteps.indexOf(step);
+}
+
+function buildFlow(){
+  flowSteps = allSteps.filter(s=>{
+    const f = s.dataset.for;
+    return f === "both" || f === siteType;
+  });
+  // renumber the shared tail steps (pressing, sun & water, herbarium)
+  const tailNums = {};
+  flowSteps.forEach((s,i)=>{ tailNums[s.dataset.title] = i; });
+  $$(".pnum").forEach(el=>{
+    const step = el.closest(".step");
+    const n = stepNum(step);
+    el.textContent = String(n).padStart(2,"0");
+  });
+  // rebuild vine leaves
+  const box = $("vineLeaves");
+  box.innerHTML = "";
+  leafEls.length = 0;
+  const total = flowSteps.length - 1;
+  for(let i=1;i<total;i++){
+    const s = document.createElement("span");
+    s.className = "lv";
+    s.style.left = (i/total*100)+"%";
+    s.innerHTML = LEAF;
+    s.firstChild.style.transform = "rotate("+((i%2? -32: 32))+"deg)";
+    box.appendChild(s);
+    leafEls.push(s);
+  }
+  $("stepCount").textContent = "— / " + total;
+  const names = { business:["12 questions","~6 min"], personal:["11 questions","~5 min"] };
+  $("welcomeMeta").textContent = names[siteType][0] + " · " + names[siteType][1] + " · skip freely";
+}
+
+const typeCards = $("typeCards");
+$$(".type-card", typeCards).forEach(card=>{
+  card.onclick = ()=>{
+    const t = card.dataset.type;
+    if(siteType !== t){
+      siteType = t;
+      $$(".type-card", typeCards).forEach(c=>c.classList.remove("sel"));
+      card.classList.add("sel");
+      buildFlow();
+    }
+    showStep(1);
+  };
+});
+
+/* ============ THEMES ============ */
+const THEMES = [
+  {name:"Heliotrope", colors:["#2d5a3d","#d9a441","#f5efe0"]},
+  {name:"Ocean",      colors:["#0e4d64","#2aa5a0","#eef6f5"]},
+  {name:"Ember",      colors:["#7c2d12","#d97706","#faf3e8"]},
+  {name:"Rose",       colors:["#a4133c","#ff8fa3","#fff5f7"]},
+  {name:"Lavender",   colors:["#5b4b8a","#9d8df1","#f4f1fb"]},
+  {name:"Forest",     colors:["#1a3c34","#7fb069","#f1f5ec"]},
+  {name:"Citrus",     colors:["#3f6212","#eab308","#fefce8"]},
+  {name:"Midnight",   colors:["#f5f0e8","#d9a441","#16130e"]},
+  {name:"Mono",       colors:["#1c1917","#78716c","#f5f5f4"]},
+  {name:"Terracotta", colors:["#b4552d","#e8a87c","#faf0e6"]},
+  {name:"Matcha",     colors:["#5a7247","#a8c686","#f4f7ec"]},
+  {name:"Berry",      colors:["#6d1a36","#c94f7c","#fdf0f4"]},
+  {name:"Slate",      colors:["#334155","#38bdf8","#f1f5f9"]},
+  {name:"Desert",     colors:["#7c4a21","#d4a373","#faf3e3"]},
+  {name:"Ivy",        colors:["#14532d","#4ade80","#f0fdf4"]},
+  {name:"Plum",       colors:["#701a75","#e879f9","#fdf4ff"]},
+  {name:"Custom",     colors:["#888888","#bbbbbb","#ffffff"], custom:true},
+];
+const style = { theme:0, font:"modern", mode:"light", mood:"calm", btn:"pill", corners:"soft", hero:"centered" };
+const themeBox = $("themes");
+THEMES.forEach((t,i)=>{
+  const d = document.createElement("div");
+  d.className = "theme" + (i===0 ? " sel" : "");
+  d.innerHTML = '<div class="tbg" style="background:'+t.colors[2]+'">' +
+    t.colors.slice(0,2).map(c=>'<span style="background:'+c+'"></span>').join("") +
+    '</div><small>'+t.name+'</small>';
+  d.onclick = ()=>{
+    style.theme = i;
+    $$(".theme", themeBox).forEach(x=>x.classList.remove("sel"));
+    d.classList.add("sel");
+    $("customColors").classList.toggle("show", !!t.custom);
+  };
+  themeBox.appendChild(d);
+});
+
+/* ============ FONTS ============ */
+const FONTS = [
+  ["modern","Modern"],["friendly","Friendly"],
+  ["elegant","Elegant"],["bold","Bold"],
+  ["editorial","Editorial"],["mono","Mono"],
+  ["light","Light"],["caps","Caps"],
+];
+const fontBox = $("fonts");
+FONTS.forEach(([key,name],i)=>{
+  const d = document.createElement("div");
+  d.className = "fontc f-"+key + (i===0 ? " sel" : "");
+  d.innerHTML = '<span class="ag">Ag</span><small>'+name+'</small>';
+  d.onclick = ()=>{
+    style.font = key;
+    $$(".fontc", fontBox).forEach(x=>x.classList.remove("sel"));
+    d.classList.add("sel");
+  };
+  fontBox.appendChild(d);
+});
+
+/* ============ FLAT OPTS ============ */
+function seg(id, key){
+  const box = $(id);
+  $$("button", box).forEach(b=>{
+    b.onclick = ()=>{
+      style[key] = b.dataset.v;
+      $$("button", box).forEach(x=>x.classList.remove("sel"));
+      b.classList.add("sel");
+    };
+  });
+}
+seg("segMode","mode"); seg("segMood","mood"); seg("segBtn","btn"); seg("segCorners","corners");
+
+/* ============ HERO ============ */
+const HEROS = [["centered","Centered"],["split","Split"],["fullbleed","Full-bleed"]];
+const heroBox = $("heros");
+HEROS.forEach(([key,name],i)=>{
+  const d = document.createElement("div");
+  d.className = "hero-c h-"+key.replace("fullbleed","full") + (i===0 ? " sel" : "");
+  d.innerHTML = '<div class="sk"></div><small>'+name+'</small>';
+  d.onclick = ()=>{
+    style.hero = key;
+    $$(".hero-c", heroBox).forEach(x=>x.classList.remove("sel"));
+    d.classList.add("sel");
+  };
+  heroBox.appendChild(d);
+});
+
+/* ============ BLOCKS ============ */
+function buildBlocks(boxId, defs, defaultOn){
+  const box = $(boxId), state = {};
+  defs.forEach(([key,label],i)=>{
+    state[key] = i < defaultOn;
+    const l = document.createElement("label");
+    l.className = "pick" + (state[key] ? " on" : "");
+    l.innerHTML = '<input type="checkbox" '+(state[key]?"checked":"")+'><span class="box"></span><span class="blabel">'+label+'</span>';
+    const cb = l.querySelector("input");
+    cb.onchange = ()=>{ state[key]=cb.checked; l.classList.toggle("on",cb.checked); };
+    box.appendChild(l);
+  });
+  return { defs, state };
+}
+const BLOCKS_B = [
+  ["hero","Hero"],["about","About"],["services","Services"],["pricing","Pricing"],
+  ["gallery","Gallery"],["testimonials","Testimonials"],["hours","Hours & map"],
+  ["contact","Contact form"],["booking","Booking CTA"],["social","Footer socials"],
+];
+const BLOCKS_P = [
+  ["hero","Hero"],["about","About"],["gallery","Gallery"],["projects","Projects"],
+  ["writing","Writing"],["timeline","Timeline"],["favorites","Favorites"],
+  ["links","Links"],["contact","Contact"],
+];
+const blocksB = buildBlocks("blocks", BLOCKS_B, 8);
+const blocksP = buildBlocks("blocksP", BLOCKS_P, 6);
+
+/* ============ INTEGRATIONS ============ */
+function buildInts(boxId, defs){
+  const box = $(boxId), state = {};
+  defs.forEach(it=>{
+    if(it.group){
+      const g = document.createElement("div");
+      g.className = "int-group"; g.textContent = it.group;
+      box.appendChild(g); return;
+    }
+    state[it.key] = { on:false, value:"" };
+    const r = document.createElement("div");
+    r.className = "int-row";
+    r.innerHTML =
+      '<div class="int-top"><div><b>'+it.t+'</b><span>'+it.d+'</span></div>'+
+      '<label class="toggle"><input type="checkbox"><span class="tk"></span></label></div>'+
+      (it.noInput ? "" : '<div class="int-field has-input"><input type="'+(it.inputType||"url")+'" placeholder="'+it.ph+'"></div>');
+    const tgl = r.querySelector('input[type=checkbox]');
+    const inp = r.querySelector('.int-field input');
+    tgl.onchange = ()=>{
+      state[it.key].on = tgl.checked;
+      r.classList.toggle("on", tgl.checked);
+      if(tgl.checked && inp && it.prefill && !inp.value){
+        const pv = val(it.prefill);
+        if(pv) inp.value = pv;
+      }
+      if(inp) state[it.key].value = inp.value.trim();
+    };
+    if(inp) inp.oninput = ()=>{ state[it.key].value = inp.value.trim(); };
+    box.appendChild(r);
+  });
+  return state;
+}
+const INTS_B = [
+  {group:"Book & pay"},
+  {key:"booking",  t:"Online booking",  d:"Booksy, Vagaro, Square, Calendly — a Book now button.", ph:"Paste booking link…"},
+  {key:"ordering", t:"Online ordering", d:"DoorDash, Uber Eats, or your own ordering page.", ph:"Paste ordering link…"},
+  {key:"paylink",  t:"Payment link",    d:"Square / Stripe link for deposits, invoices, gift cards.", ph:"Paste payment link…"},
+  {group:"Talk to us"},
+  {key:"call",     t:"Tap-to-call button", d:"Sticky call button on mobile. Uses the phone number above.", noInput:true},
+  {key:"whatsapp", t:"WhatsApp chat",   d:"Floating chat button that opens a WhatsApp conversation.", ph:"WhatsApp number…", prefill:"f-phone", inputType:"tel"},
+  {key:"sms",      t:"Text us button",  d:"One-tap SMS. Uses the phone number above.", noInput:true},
+  {group:"Find & trust"},
+  {key:"map",      t:"Map embed",       d:"Live map built from the street address above.", noInput:true},
+  {key:"greviews", t:"Google reviews",  d:"Link out to your Google reviews page.", ph:"Paste Google reviews link…"},
+  {key:"yelp",     t:"Yelp",            d:"Link out to your Yelp page.", ph:"Paste Yelp link…"},
+  {key:"igfeed",   t:"Instagram feed",  d:"Show latest Instagram posts on the site.", ph:"@handle…", prefill:"f-ig"},
+  {group:"Stay in touch"},
+  {key:"signup",   t:"Email signup",    d:"A join-the-list form wired to your email.", noInput:true},
+];
+const INTS_P = [
+  {key:"contactform", t:"Contact form", d:"A simple “say hello” form that emails them directly.", noInput:true},
+  {key:"emaillist",   t:"Email list",   d:"A join-the-list form for newsletters or updates.", noInput:true},
+  {key:"igfeed",      t:"Instagram feed", d:"Show latest Instagram posts on the site.", ph:"@handle…", prefill:"f-pig"},
+];
+const intB = buildInts("integrations", INTS_B);
+const intP = buildInts("integrationsP", INTS_P);
+
+/* ============ DYNAMIC ROWS ============ */
+function dynRow(box, fields){
+  const d = document.createElement("div");
+  d.className = "dyn-row";
+  d.innerHTML = '<button class="rm" type="button">×</button>' + fields.map((f,i)=>
+    i===0
+      ? '<div class="field"><label class="lbl">'+f[0]+(f[2]?'':'<span class="opt">optional</span>')+'</label><input type="text" class="'+f[1]+'" placeholder="'+f[3]+'"></div>'
+      : '<div class="field"><label class="lbl">'+f[0]+(f[2]?'':'<span class="opt">optional</span>')+'</label><input type="text" class="'+f[1]+'" placeholder="'+f[3]+'"></div>'
+  ).join("");
+  // pair up the trailing two fields side by side
+  const fs = $$(".field", d);
+  if(fs.length === 3){
+    const wrap = document.createElement("div");
+    wrap.className = "row2";
+    d.insertBefore(wrap, fs[1]);
+    wrap.appendChild(fs[1]); wrap.appendChild(fs[2]);
+  }
+  d.querySelector(".rm").onclick = ()=>d.remove();
+  box.appendChild(d);
+}
+const svcBox = $("services");
+function addService(){
+  dynRow(svcBox, [["Name","sv-name",true,"Silk press"],["Price","sv-price",false,"$65"],["Blurb","sv-desc",false,"Short line"]]);
+}
+$("addService").onclick = addService;
+addService(); addService();
+
+const tstBox = $("testimonials");
+function addT(){
+  dynRow(tstBox, [["Quote","ts-q",true,"Best cut of my life."],["Name","ts-by",false,"Maya R."]]);
+}
+$("addTestimonial").onclick = addT;
+addT();
+
+const showBox = $("showcase");
+function addShowcase(){
+  dynRow(showBox, [["Title","sc-t",true,"Midnight greenhouse zine"],["Link","sc-l",false,"https://…"],["Blurb","sc-d",false,"Short line"]]);
+}
+$("addShowcase").onclick = addShowcase;
+addShowcase(); addShowcase();
+
+const kwBox = $("kindwords");
+function addKw(){
+  dynRow(kwBox, [["Kind word","kw-q",true,"She makes everything feel possible."],["Name","kw-by",false,"Durva"]]);
+}
+$("addKindword").onclick = addKw;
+addKw();
+
+/* ============ HOURS (business) ============ */
+const DAYS = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const hoursBox = $("hours");
+DAYS.forEach((day,i)=>{
+  const closed = (i===6);
+  const r = document.createElement("div");
+  r.className = "hour-row" + (closed ? " closed" : "");
+  r.innerHTML =
+    '<div class="hour-head"><span class="day">'+day+'</span>'+
+    '<label class="toggle"><input type="checkbox" class="h-on" '+(closed?"":"checked")+'><span class="tk"></span></label></div>'+
+    '<div class="times"><input type="time" class="h-open" value="'+(closed?"":"09:00")+'"><span>–</span><input type="time" class="h-close" value="'+(closed?"":"17:00")+'"></div>';
+  r.querySelector(".h-on").onchange = e=>r.classList.toggle("closed", !e.target.checked);
+  hoursBox.appendChild(r);
+});
+
+/* ============ UPLOADS ============ */
+const files = { logo:null, photos:[] };
+function thumbs(box, list){
+  box.innerHTML = "";
+  list.forEach(f=>{
+    const rd = new FileReader();
+    rd.onload = e=>{ const im=document.createElement("img"); im.src=e.target.result; box.appendChild(im); };
+    rd.readAsDataURL(f);
+  });
+}
+$("f-logo").onchange = e=>{ files.logo = e.target.files[0]||null; thumbs($("logoThumb"), files.logo?[files.logo]:[]); };
+$("f-photos").onchange = e=>{ files.photos = Array.from(e.target.files); thumbs($("photoThumbs"), files.photos); };
+
+/* ============ VINE ============ */
+const LEAF = '<svg width="15" height="15" viewBox="0 0 16 16"><path d="M8 1.5 C12.8 5.2 12.8 10.8 8 14.5 C3.2 10.8 3.2 5.2 8 1.5 Z" fill="#7fb069"/></svg>';
+const leafEls = [];
+
+/* ============ WIZARD ============ */
+const REVIEW_TITLES = ["Herbarium sheet"];
+function pad(n){ return String(n).padStart(2,"0"); }
+function showStep(i){
+  cur = Math.max(0, Math.min(flowSteps.length-1, i));
+  allSteps.forEach(s=>s.classList.remove("active"));
+  const step = flowSteps[cur];
+  void step.offsetWidth;
+  step.classList.add("active");
+  const total = flowSteps.length - 1;
+  const pct = cur/total*100;
+  $("stepCount").textContent = cur===0 ? "— / "+total : pad(cur)+" / "+total;
+  $("vineFill").style.width = pct+"%";
+  leafEls.forEach((el,k)=>el.classList.toggle("lit", (k+1)/total*100 <= pct));
+  $("backBtn").classList.toggle("show", cur>0);
+  const isReview = cur === total;
+  $("nextBtn").textContent = cur===0 ? "Plant it →" : isReview ? "Grow the site →" : "Continue →";
+  if(isReview) buildReview();
+  window.scrollTo(0,0);
+}
+$("backBtn").onclick = ()=>showStep(cur-1);
+$("nextBtn").onclick = ()=>{
+  if(cur===0){
+    if(!siteType){
+      typeCards.classList.remove("pulse");
+      void typeCards.offsetWidth;
+      typeCards.classList.add("pulse");
+      return;
+    }
+    showStep(1); return;
+  }
+  if(flowSteps[cur].dataset.title === "The seed" || flowSteps[cur].dataset.title === "The seedling"){
+    const inputId = siteType === "business" ? "f-bizname" : "f-pname";
+    const ok = !!val(inputId);
+    const heroQ = $(inputId).closest(".hero-q");
+    heroQ.classList.toggle("invalid", !ok);
+    $(inputId).classList.toggle("err", !ok);
+    if(!ok) return;
+  }
+  if(cur === flowSteps.length-1){ generate(); return; }
+  showStep(cur+1);
+};
+
+/* ============ REVIEW ============ */
+function hoursSummary(){
+  const rows = $$(".hour-row", hoursBox);
+  const open = [];
+  rows.forEach((r,i)=>{ if(r.querySelector(".h-on").checked) open.push(i); });
+  if(!open.length) return "Closed all week";
+  const o = rows[open[0]], c = rows[open[open.length-1]];
+  return DAYS[open[0]].slice(0,3)+"–"+DAYS[open[open.length-1]].slice(0,3)+" · "+
+    o.querySelector(".h-open").value+"–"+c.querySelector(".h-close").value;
+}
+function countRows(box, cls){
+  return $$( ".dyn-row", box).filter(r=>r.querySelector(cls).value.trim()).length;
+}
+function goIdx(title){
+  return flowSteps.findIndex(s=>s.dataset.title===title);
+}
+function buildReview(){
+  const t = THEMES[style.theme];
+  const bloomHtml = '<span class="dot" style="background:'+t.colors[0]+'"></span>'+t.name+" · "+style.mood+" · "+style.font;
+  const openingVal = style.hero+", "+style.btn+" buttons";
+  const must = val("f-must"), want = val("f-want");
+  const sunwater = (must?"must ✓ ":"—")+(want?"want ✓":"");
+  let rows;
+  if(siteType === "business"){
+    const nIn = Object.values(intB).filter(x=>x.on).length;
+    const nBlk = BLOCKS_B.filter(([k])=>blocksB.state[k]).length;
+    const nSvc = countRows(svcBox, ".sv-name");
+    rows = [
+      ["Seed", val("f-bizname")||"—", "The seed"],
+      ["Roots", [val("f-phone"),val("f-email")].filter(Boolean).join(" · ")||"—", "The roots"],
+      ["Graft", nIn ? nIn+" joined" : "none", "The graft"],
+      ["Bloom", "", "The bloom", bloomHtml],
+      ["Opening", openingVal, "The opening"],
+      ["Branches", nBlk+" growing", "The branches"],
+      ["Fruit", nSvc ? nSvc+(nSvc===1?" item":" items") : "none", "The fruit"],
+      ["Seasons", hoursSummary(), "The seasons"],
+      ["Pollen", val("f-about") ? "about ✓" : "—", "The pollen"],
+      ["Pressed", files.photos.length ? files.photos.length+" specimens" : "none", "The pressing"],
+      ["Sun & water", sunwater, "Sun and water"],
+    ];
+  } else {
+    const nIn = Object.values(intP).filter(x=>x.on).length;
+    const nBlk = BLOCKS_P.filter(([k])=>blocksP.state[k]).length;
+    const nShow = countRows(showBox, ".sc-t");
+    const socials = [val("f-pemail"),val("f-pig"),val("f-px")].filter(Boolean).join(" · ");
+    rows = [
+      ["Seedling", val("f-pname")||"—", "The seedling"],
+      ["Roots", socials||"—", "The roots"],
+      ["Graft", nIn ? nIn+" joined" : "none", "The graft"],
+      ["Bloom", "", "The bloom", bloomHtml],
+      ["Opening", openingVal, "The opening"],
+      ["Branches", nBlk+" growing", "The branches"],
+      ["Harvest", nShow ? nShow+(nShow===1?" thing":" things") : "none", "The harvest"],
+      ["Pollen", val("f-pbio") ? "bio ✓" : "—", "The pollen"],
+      ["Pressed", files.photos.length ? files.photos.length+" specimens" : "none", "The pressing"],
+      ["Sun & water", sunwater, "Sun and water"],
+    ];
+  }
+  $("reviewRows").innerHTML = rows.map(([k,v,title,html])=>
+    '<div class="rev-row"><span class="k">'+k+'</span><span class="v">'+(html||v)+
+    '</span><button class="rev-edit" type="button" data-go="'+goIdx(title)+'">Edit</button></div>'
+  ).join("");
+  $$(".rev-edit", $("reviewRows")).forEach(b=>{
+    b.onclick = ()=>showStep(parseInt(b.dataset.go,10));
+  });
+}
+
+/* ============ GENERATE ============ */
+function slug(s){ return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"") || "untitled"; }
+function collectInts(state){
+  const out = {};
+  Object.keys(state).forEach(k=>{
+    out[k] = { enabled:state[k].on };
+    if(state[k].value) out[k].value = state[k].value;
+  });
+  return out;
+}
+function collectDyn(box, map){
+  const arr = [];
+  $$(".dyn-row", box).forEach(r=>{
+    const first = r.querySelector(map[0][1]).value.trim();
+    if(first){
+      const o = {};
+      map.forEach(([k,cls])=>{ o[k] = r.querySelector(cls).value.trim()||null; });
+      arr.push(o);
+    }
+  });
+  return arr;
+}
+function generate(){
+  const t = THEMES[style.theme];
+  const palette = t.custom
+    ? { preset:"custom", primary:$("f-c1").value, accent:$("f-c2").value }
+    : { preset:t.name.toLowerCase(), colors:t.colors };
+  const branding = {
+    palette: palette,
+    mood: style.mood,
+    font_pairing: style.font,
+    site_mode: style.mode,
+    button_shape: style.btn,
+    card_corners: style.corners,
+    hero_layout: style.hero,
+    logo_file: files.logo ? { name:files.logo.name, size:files.logo.size } : null,
+    reference_urls: val("f-refs").split("\n").map(s=>s.trim()).filter(Boolean)
+  };
+  const base = {
+    schema_version: 2,
+    site_type: siteType,
+    submitted_by: val("f-by") || null,
+    submitted_at: new Date().toISOString(),
+    branding: branding,
+    assets: { photos: files.photos.map(f=>({name:f.name, size:f.size})) },
+    needs: { requirements: val("f-must")||null, wants: val("f-want")||null }
+  };
+  let intake;
+  if(siteType === "business"){
+    const hours = {};
+    $$(".hour-row", hoursBox).forEach((r,i)=>{
+      hours[DAYS[i].toLowerCase()] = r.querySelector(".h-on").checked
+        ? { open:r.querySelector(".h-open").value, close:r.querySelector(".h-close").value } : null;
+    });
+    intake = Object.assign(base, {
+      business: {
+        name: val("f-bizname"),
+        type: val("f-biztype"),
+        tagline: val("f-tagline") || null,
+        address: { street:val("f-address")||null, city:val("f-city")||null, state:val("f-state")||null }
+      },
+      contact: {
+        phone: val("f-phone")||null, email: val("f-email")||null,
+        instagram: val("f-ig")||null, facebook: val("f-fb")||null, tiktok: val("f-tt")||null
+      },
+      integrations: collectInts(intB),
+      blocks: BLOCKS_B.filter(([k])=>blocksB.state[k]).map(([k])=>k),
+      services: collectDyn(svcBox, [["name",".sv-name"],["price",".sv-price"],["blurb",".sv-desc"]]),
+      hours: hours,
+      copy: {
+        about: val("f-about")||null,
+        testimonials: collectDyn(tstBox, [["quote",".ts-q"],["by",".ts-by"]])
+      }
+    });
+  } else {
+    intake = Object.assign(base, {
+      person: {
+        name: val("f-pname"),
+        tagline: val("f-ptagline") || null,
+        location: { city:val("f-pcity")||null, state:val("f-pstate")||null }
+      },
+      contact: {
+        email: val("f-pemail")||null, instagram: val("f-pig")||null,
+        x: val("f-px")||null, linkedin: val("f-plinkedin")||null
+      },
+      integrations: collectInts(intP),
+      blocks: BLOCKS_P.filter(([k])=>blocksP.state[k]).map(([k])=>k),
+      showcase: collectDyn(showBox, [["title",".sc-t"],["link",".sc-l"],["blurb",".sc-d"]]),
+      copy: {
+        bio: val("f-pbio")||null,
+        kind_words: collectDyn(kwBox, [["quote",".kw-q"],["by",".kw-by"]])
+      }
+    });
+  }
+  const json = JSON.stringify(intake, null, 2);
+  $("jsonOut").textContent = json;
+  const dl = $("dlBtn");
+  dl.href = URL.createObjectURL(new Blob([json],{type:"application/json"}));
+  dl.download = "intake-" + slug(siteType==="business"?val("f-bizname"):val("f-pname")) + ".json";
+  $("overlay").classList.add("show");
+  window.scrollTo(0,0);
+}
+$("copyBtn").onclick = ()=>{
+  const t = $("jsonOut").textContent;
+  const done = ()=>{ const c=$("copied"); c.classList.add("show"); setTimeout(()=>c.classList.remove("show"),1600); };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done);
+  else { const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
+    try{document.execCommand("copy");done();}catch(e){} ta.remove(); }
+};
+$("newBtn").onclick = ()=>$("overlay").classList.remove("show");
+
+// initial: no type chosen yet; welcome visible
+allSteps.forEach(s=>s.classList.remove("active"));
+allSteps[0].classList.add("active");
+})();
+</script>
+</body>
+</html>
