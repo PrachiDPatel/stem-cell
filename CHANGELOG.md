@@ -2,6 +2,13 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-11-12 — portable tool entry points
+
+- Added `.github/copilot-instructions.md` so GitHub Copilot loads the Stem Cell reading order, authority rules, approval boundaries, and design gates automatically.
+- Added `AGENTS.md` as the model-neutral entry point for other AI tools.
+- Added `PERSONAL_PREFERENCES.md`, a public-safe portable memory covering Prachi's professional collaboration, review, design, data-protection, and quality preferences. It explicitly excludes health, family, relationship, financial, credential, location, employer-internal, and client-private information.
+- Updated `README.md` to route every model through the new entry points and preferences page, name the repository as the portable system of record, and point readers to intake form v6 instead of v4.
+
 ## 2026-11-11 — continuous agent pass
 
 - The staged chain recorded below from 2026-11-04 through 2026-11-10 (rules 67–77, GOAL.md, intake form v6) landed on 2026-11-11 as commit 618d730c after the GitHub token was renewed; post-push blob SHAs re-fetched and matched local byte-for-byte. The "staged, not yet pushed" headers on those entries describe their state on their own dates.

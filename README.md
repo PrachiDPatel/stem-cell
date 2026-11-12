@@ -4,17 +4,20 @@ Prachi's freelance website build system. AI generates static small-business site
 
 ## Using this repo (any model)
 
-1. Read `RULES.md` — hard constraints. Non-negotiable.
-2. Read `UI_TASTE.md` — the taste spec. This is the difference between a generic site and one she'd approve.
-3. Read `GOAL.md` — the plan and operating model.
-4. Read `intake/intake-form-schema.md` — the customer intake contract.
-5. Read `plan/app-builder-plan.md` — the pipeline architecture.
-6. Read `MOBILE_SITES.md` — the phone-first vocabulary for sites that live on phones.
-7. Open `preview/intake-form-04.html` — the approved intake form (v4).
-8. Read `case-study/` — a real build postmortem: what the pipeline got right and where it failed.
-9. Read `playbook/` — coding conventions, the design process, and the efficiency-leader role. These are load-bearing; follow them exactly.
+**AI tools start here:** GitHub Copilot reads `.github/copilot-instructions.md` automatically. Other agents should read `AGENTS.md` first. Both files route the tool through the full system.
 
-When she says "use stem cell", this means pull these repo files AND her saved memory/history together — files alone build something generic.
+1. Read `PERSONAL_PREFERENCES.md` for the portable, public-safe record of how Prachi works and reviews.
+2. Read `RULES.md` for the hard constraints. They are non-negotiable.
+3. Read `UI_TASTE.md` for the taste spec. This is the difference between a generic site and one she would approve.
+4. Read `GOAL.md` for the plan and operating model.
+5. Read `intake/intake-form-schema.md` for the customer intake contract.
+6. Read `plan/app-builder-plan.md` for the pipeline architecture.
+7. Read `MOBILE_SITES.md` for the phone-first vocabulary for sites that live on phones.
+8. Open `preview/intake-form-06.html` for the current intake form (v6).
+9. Read `case-study/` for a real build postmortem: what the pipeline got right and where it failed.
+10. Read `playbook/` for coding conventions, the design process, and the efficiency-leader role. These are load-bearing; follow them exactly.
+
+When she says "use stem cell", use this repository as the portable system of record. `PERSONAL_PREFERENCES.md` supplies the working context that is safe to share across tools. Do not assume access to her private memory or ask for private information that the work does not require. If the repository and the current request do not settle an important fact, ask her.
 
 ## How this repo stays current
 
@@ -30,5 +33,5 @@ A scheduled Stem Cell agent runs regularly: it gathers new learnings from recent
 
 ## What's not here
 
-Client builds live in their own repos. Her personal history, relationships, and everything outside of build taste live with her primary assistant — this repo carries the portable system, not the person.
+Client builds live in their own repos. This repository carries the portable system and the limited working preferences in `PERSONAL_PREFERENCES.md`. It does not carry her personal history, relationships, health, finances, credentials, or other private context.
 
