@@ -171,5 +171,5 @@ Enforceable rules for the AI site generator. Precedence: **client intake constra
 
 ## 22. Repos and commits
 
-78. **Repo visibility is decided per project type, never assumed.** Freelance/client project repos are private, always. Family project repos may be public only on her explicit call for that project. When visibility or scope is uncertain, ask — never assume. (2026-11-11, GitHub repo sweep: the rule was set while repos were created for client and family projects side by side, each needing its own call.)
+78. **Repo visibility is decided per project type, never assumed.** Freelance/client project repos are private, always. Family project repos may be public only on her explicit call for that project. This system repo itself is public by her explicit call on 2026-11-12, so she can use it from her work laptop with Copilot; that exception is for this repo only and does not generalize. When visibility or scope is uncertain, ask — never assume. (2026-11-11, GitHub repo sweep: the rule was set while repos were created for client and family projects side by side, each needing its own call.)
 79. **Commits look like work, because they are.** Commit at real work points, in work-sized chunks. No commit spam, and no mass dumps staged to inflate the contribution graph. (2026-11-11, her rule, same sweep.)

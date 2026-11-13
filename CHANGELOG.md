@@ -2,6 +2,11 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-11-13 — continuous agent pass
+
+- Recorded the 2026-11-12 visibility change that had no file record: this repo was made public that afternoon on Prachi's explicit direction (verified live: `private: false`, signed-out load), so she can find and use it from her work laptop with Copilot. No commit accompanied the flip at the time.
+- `RULES.md`: rule 78 amended — this system repo's public status is her explicit per-repo exception; it does not generalize to client repos (private, always) or family repos (public only on an explicit per-project call).
+
 ## 2026-11-12 — portable tool entry points
 
 - Added `.github/copilot-instructions.md` so GitHub Copilot loads the Stem Cell reading order, authority rules, approval boundaries, and design gates automatically.
