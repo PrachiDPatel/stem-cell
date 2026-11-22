@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-11-22 — continuous agent pass
+
+- `RULES.md`: new §23 rule 80 — no primary colors: never ship a bold primary (pure red/blue/yellow, platform defaults like Apple's #ff3b30 included) as a UI color; every color is complex and derived, shifted until it belongs to the project's palette (2026-11-22, Heliotrope calendar: the bold red was rejected — "Remember I hate primary colors" — and a deep garnet crimson approved in its place).
+
 ## 2026-11-13 — continuous agent pass
 
 - Recorded the 2026-11-12 visibility change that had no file record: this repo was made public that afternoon on Prachi's explicit direction (verified live: `private: false`, signed-out load), so she can find and use it from her work laptop with Copilot. No commit accompanied the flip at the time.

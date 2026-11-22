@@ -173,3 +173,7 @@ Enforceable rules for the AI site generator. Precedence: **client intake constra
 
 78. **Repo visibility is decided per project type, never assumed.** Freelance/client project repos are private, always. Family project repos may be public only on her explicit call for that project. This system repo itself is public by her explicit call on 2026-11-12, so she can use it from her work laptop with Copilot; that exception is for this repo only and does not generalize. When visibility or scope is uncertain, ask — never assume. (2026-11-11, GitHub repo sweep: the rule was set while repos were created for client and family projects side by side, each needing its own call.)
 79. **Commits look like work, because they are.** Commit at real work points, in work-sized chunks. No commit spam, and no mass dumps staged to inflate the contribution graph. (2026-11-11, her rule, same sweep.)
+
+## 23. Color choice
+
+80. **No primary colors.** Never ship a bold primary — pure red, blue, or yellow, platform defaults like Apple's #ff3b30 included — as a UI color. Every color is complex and derived: shifted in hue, depth, or saturation until it belongs to the project's palette (a deep garnet crimson instead of primary red). (2026-11-22, Heliotrope calendar: she approved the pattern but rejected its bold red — "Instead of that bold red make it a little more red. Remember I hate primary colors" — and approved the revised deep garnet crimson.)
