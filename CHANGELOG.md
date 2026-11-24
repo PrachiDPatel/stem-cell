@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-11-24 — continuous agent pass
+
+- `RULES.md`: new §24 rule 81 — lock the display voice first, build the pairing around the pick: fonts are presented as a pool of individual display candidates set live in the client's own name and product words, never as finished pairing stacks and never by name alone; the display voice stays display-only (never under ~28px, never for prices, specs, or body), with legibility held by the supporting pairing (2026-11-23, Siam Soul: four pre-built stacks rejected wholesale, a single pool-board pick locked immediately).
+
 ## 2026-11-22 — continuous agent pass
 
 - `RULES.md`: new §23 rule 80 — no primary colors: never ship a bold primary (pure red/blue/yellow, platform defaults like Apple's #ff3b30 included) as a UI color; every color is complex and derived, shifted until it belongs to the project's palette (2026-11-22, Heliotrope calendar: the bold red was rejected — "Remember I hate primary colors" — and a deep garnet crimson approved in its place).

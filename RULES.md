@@ -177,3 +177,7 @@ Enforceable rules for the AI site generator. Precedence: **client intake constra
 ## 23. Color choice
 
 80. **No primary colors.** Never ship a bold primary — pure red, blue, or yellow, platform defaults like Apple's #ff3b30 included — as a UI color. Every color is complex and derived: shifted in hue, depth, or saturation until it belongs to the project's palette (a deep garnet crimson instead of primary red). (2026-11-22, Heliotrope calendar: she approved the pattern but rejected its bold red — "Instead of that bold red make it a little more red. Remember I hate primary colors" — and approved the revised deep garnet crimson.)
+
+## 24. Font selection
+
+81. **Lock the display voice first; build the pairing around the pick.** Present fonts as a pool of individual display candidates, each set live in the client's own name and product words — never as finished pairing stacks for approval, and never by name alone. Once the voice is picked, build the supporting pairing around it (editorial headlines; a workhorse for UI, prices, and body). The display voice is display only: large sizes only (never under ~28px), never for prices, specs, or body copy — legibility is held by the pairing, not by shrinking the display font. (2026-11-23, Siam Soul: four pre-built pairing stacks were rejected wholesale — "None of these work" — while a single pick from the font pool board locked immediately, and the pairing built around that pick held.)
