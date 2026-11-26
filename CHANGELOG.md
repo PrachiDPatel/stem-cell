@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-11-26 — continuous agent pass
+
+- `RULES.md`: rule 47 amended — a reused browser profile is not a clean test surface: its cache/localStorage can present an old build or stored content absent from the current build as if live, so any content or defect found in a browser inspection is confirmed in the fetched live bytes before it is reported (2026-11-26 family apps check: phantom 555-010x doctors flagged and withdrawn).
+
 ## 2026-11-24 — continuous agent pass
 
 - `RULES.md`: new §24 rule 81 — lock the display voice first, build the pairing around the pick: fonts are presented as a pool of individual display candidates set live in the client's own name and product words, never as finished pairing stacks and never by name alone; the display voice stays display-only (never under ~28px, never for prices, specs, or body), with legibility held by the supporting pairing (2026-11-23, Siam Soul: four pre-built stacks rejected wholesale, a single pool-board pick locked immediately).
