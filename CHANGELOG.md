@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-12-14 — continuous agent pass
+
+- `playbook/coding-conventions.md`: Integrations gains the idempotent queued-send rule — fetch all pending queues first, record successful sends in a durable private ledger keyed by token hashes, and defer only database sent-marks if that write fails, so recovery reconciles instead of resending; rate-limit, recovery, and partial-failure cases are tested in simulation (2026-12-13 mailer defect).
+
 ## 2026-11-26 — continuous agent pass
 
 - `RULES.md`: rule 47 amended — a reused browser profile is not a clean test surface: its cache/localStorage can present an old build or stored content absent from the current build as if live, so any content or defect found in a browser inspection is confirmed in the fetched live bytes before it is reported (2026-11-26 family apps check: phantom 555-010x doctors flagged and withdrawn).
