@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-12-15 — continuous agent pass
+
+- `playbook/coding-conventions.md`: the idempotent queued-send rule gains token-conditional sent-marks — a mark applies only while the record's token still matches the one sent, so a token rotated between send and mark stays a new send instead of being marked done.
+
 ## 2026-12-14 — continuous agent pass
 
 - `playbook/coding-conventions.md`: Integrations gains the idempotent queued-send rule — fetch all pending queues first, record successful sends in a durable private ledger keyed by token hashes, and defer only database sent-marks if that write fails, so recovery reconciles instead of resending; rate-limit, recovery, and partial-failure cases are tested in simulation (2026-12-13 mailer defect).
