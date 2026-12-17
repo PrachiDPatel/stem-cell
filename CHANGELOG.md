@@ -2,6 +2,10 @@
 
 Newest first. Every entry is a push by the continuous Stem Cell agent (or a direct build session).
 
+## 2026-12-17 — continuous agent pass
+
+- `playbook/coding-conventions.md`: the idempotent queued-send rule gains stdin token transport — tokens go to helper processes over stdin, never as command-line arguments, where process listings expose them (2026-12-16 mailer fix).
+
 ## 2026-12-15 — continuous agent pass
 
 - `playbook/coding-conventions.md`: the idempotent queued-send rule gains token-conditional sent-marks — a mark applies only while the record's token still matches the one sent, so a token rotated between send and mark stays a new send instead of being marked done.
